@@ -5,7 +5,7 @@ import BlurText from "@/components/motion/BlurText";
 import TextLoop from "@/components/motion/TextLoop";
 import CountUp from "@/components/motion/CountUp";
 import Magnetic from "@/components/motion/Magnetic";
-import DotField from "@/components/motion/DotField";
+import HeroBackground from "./HeroBackground";
 import { getCategoryTree } from "@/lib/category-tree";
 import { categoryImage } from "@/lib/category-images";
 import { iconFor } from "@/lib/product-icon";
@@ -19,7 +19,7 @@ const stats: { value: React.ReactNode; label: string }[] = [
   { value: <CountUp to={5000} suffix="+" />, label: "Active AMC contracts" },
 ];
 
-// Centred hero over a pointer-reactive dot field, with the product ranges gliding past on a
+// Centred hero over cross-fading product photos, with the product ranges gliding past on a
 // tilted conveyor belt below the search, and the stats underneath.
 export default async function Hero() {
   // The main WordPress categories, riding the conveyor under the search.
@@ -36,22 +36,19 @@ export default async function Hero() {
 
   return (
     <section className="relative isolate overflow-hidden bg-[#080c15] text-white">
-      <DotField className="absolute inset-0 -z-10 h-full w-full [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_40%,transparent)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[12%] h-[420px] w-[min(880px,100vw)] -translate-x-1/2 rounded-full bg-primary/20 blur-[150px]" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#080c15] to-transparent" />
-      </div>
+      <HeroBackground />
 
       <div className="container mx-auto pt-[136px] lg:pt-[176px] text-center">
         <div className="mx-auto max-w-[62rem]">
           <h1 className="font-display text-[clamp(2.5rem,6vw,5.4rem)] leading-[1.02]">
             <BlurText text="Scales, billing & packing machines for every" delay={0.1} />{" "}
-            {/* Words are centred inside the reserved width so the line stays balanced. */}
-            <TextLoop words={customers} className="justify-items-center text-primary" />
+            {/* Words are centred inside the reserved width so the line stays balanced.
+                Lighter than the brand red, which is too dark to read over the photos. */}
+            <TextLoop words={customers} className="justify-items-center text-[#ff4b56]" />
           </h1>
 
           <div className="animate-blur-in" style={{ animationDelay: "0.55s" }}>
-            <p className="mx-auto mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-white/65">
+            <p className="mx-auto mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-white/85">
               50+ brands, sold, installed and serviced by our own engineers, from a bakery&apos;s first billing
               machine to a factory&apos;s platform scales.
             </p>
@@ -61,18 +58,18 @@ export default async function Hero() {
             <form
               action="/products"
               role="search"
-              className="mx-auto mt-10 flex max-w-2xl items-center rounded-2xl border border-white/15 bg-white/[0.07] p-1.5 text-left backdrop-blur-md transition-colors focus-within:border-white/40"
+              className="mx-auto mt-10 flex max-w-2xl items-center rounded-2xl border border-white/25 bg-[#080c15]/60 p-1.5 text-left backdrop-blur-md transition-colors focus-within:border-white/40"
             >
               <label htmlFor="hero-search" className="sr-only">
                 Search products
               </label>
-              <Search aria-hidden className="ml-3 h-5 w-5 flex-shrink-0 text-white/50" />
+              <Search aria-hidden className="ml-3 h-5 w-5 flex-shrink-0 text-white/70" />
               <input
                 id="hero-search"
                 name="q"
                 type="search"
                 placeholder="Search scales, billing machines, sealers…"
-                className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-base text-white outline-none placeholder:text-white/45"
+                className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-base text-white outline-none placeholder:text-white/70"
               />
               <Magnetic strength={0.25}>
                 <button
