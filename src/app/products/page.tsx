@@ -5,8 +5,8 @@ import PageHero from "@/components/layout/PageHero";
 import { fetchAllWooCommerce } from "@/lib/woocommerce";
 import { getWooCommerceCategories, resolveSlugsToIds } from "@/lib/woocommerce-categories";
 import { getWooCommerceAttributes, WooAttribute, type FacetCounts } from "@/lib/woocommerce-attributes";
-import { buildCategoryTree, getDescendantSlugs } from "@/lib/category-data";
-import { withCatalogueCategories, findCategoryTitle, liveSlug } from "@/lib/category-fallback";
+import { getDescendantSlugs, liveSlug } from "@/lib/category-data";
+import { getCategoryTree } from "@/lib/category-tree";
 import { decodeEntities } from "@/lib/html";
 import { getPricing, normalizeTerm } from "@/lib/product-utils";
 import { FilterSidebar } from "@/components/products/FilterSidebar";
@@ -40,28 +40,41 @@ export default async function ProductsPage({
   const sortParam = str("sort");
 
   // 1. Attributes & categories
-  const [attributes, wooCategories] = await Promise.all([getWooCommerceAttributes(), getWooCommerceCategories()]);
-  const dynamicCategoryTree = withCatalogueCategories(buildCategoryTree(wooCategories));
+  const [attributes, wooCategories, dynamicCategoryTree] = await Promise.all([
+    getWooCommerceAttributes(),
+    getWooCommerceCategories(),
+    getCategoryTree(),
+  ]);
 
-  // Old or alternative category slugs (e.g. ?cat=weighing-scale once WordPress calls it "weighing")
-  // go to the URL with the slugs WordPress uses now, so filters and highlighting match.
-  const renamed = (["cat", "sub", "child"] as const).filter((k) => {
-    const v = str(k);
-    return v && liveSlug(dynamicCategoryTree, v) !== v;
-  });
-  if (renamed.length) {
+  // Links to a renamed category (e.g. ?cat=weighing-scale, now "weighing") go to its current slug.
+  // Links to one that isn't in WordPress go to the closest level that is, or to all products.
+  // Skipped when the list is empty: WordPress couldn't be reached, so nothing is known to be gone.
+  if (dynamicCategoryTree.length) {
     const qs = new URLSearchParams();
     Object.entries(resolvedParams).forEach(([k, v]) => {
-      if (typeof v === "string") qs.set(k, renamed.includes(k as never) ? liveSlug(dynamicCategoryTree, v) : v);
+      if (typeof v === "string") qs.set(k, v);
     });
-    redirect(`/products?${qs.toString()}`);
+    const before = qs.toString();
+    let gone = false;
+    for (const level of ["cat", "sub", "child"]) {
+      const slug = qs.get(level);
+      if (!slug) continue;
+      const live = gone ? null : liveSlug(dynamicCategoryTree, slug);
+      if (live) {
+        qs.set(level, live);
+      } else {
+        qs.delete(level);
+        gone = true;
+      }
+    }
+    const after = qs.toString();
+    if (after !== before) redirect(after ? `/products?${after}` : "/products");
   }
 
   // 2. Category filter (selected category + all of its descendants)
   const activeSlug = childParam ?? subParam ?? catParam;
   const activeCategoryName = activeSlug
     ? decodeEntities(wooCategories.find((c) => c.slug === activeSlug)?.name) ||
-      findCategoryTitle(dynamicCategoryTree, activeSlug) ||
       activeSlug
     : null;
 
@@ -71,7 +84,7 @@ export default async function ProductsPage({
   if (activeSlug) {
     const slugsToLookup = Array.from(new Set([activeSlug, ...getDescendantSlugs(wooCategories, activeSlug)]));
     const categoryIds = await resolveSlugsToIds(slugsToLookup);
-    // A catalogue category that doesn't exist in WordPress yet has no products (rather than all of them).
+    // WordPress couldn't be reached for its categories: show no products rather than all of them.
     if (categoryIds.length > 0) wcQuery += `&category=${categoryIds.join(",")}`;
     else categoryMissing = true;
   }

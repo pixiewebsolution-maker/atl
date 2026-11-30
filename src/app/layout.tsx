@@ -4,23 +4,27 @@ import type { Metadata } from "next";
 import "@fontsource-variable/geist/wght.css";
 import "./globals.css";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import { CategoryProvider } from "@/components/layout/CategoryProvider";
+import { getCategoryTree } from "@/lib/category-tree";
 
 export const metadata: Metadata = {
   title: "Accurate Trade Links (ATL) | Enterprise Solutions",
   description: "Precision Weighing, Billing & Industrial Automation Solutions. Trusted by businesses, industries, laboratories, healthcare institutions and government organizations.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const categories = await getCategoryTree();
+
   return (
     <html lang="en">
       <body
         className={`font-sans antialiased min-h-screen bg-background text-foreground flex flex-col`}
       >
-        {children}
+        <CategoryProvider initial={categories}>{children}</CategoryProvider>
         <FloatingWhatsApp />
       </body>
     </html>

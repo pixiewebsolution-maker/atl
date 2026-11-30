@@ -4,24 +4,12 @@ import { PHONE_NUMBER, PHONE_DISPLAY, whatsappLink } from "@/lib/contact";
 import Magnetic from "@/components/motion/Magnetic";
 import RollLink from "@/components/motion/RollLink";
 import WordmarkHover from "@/components/motion/WordmarkHover";
+import FooterCategories from "./FooterCategories";
 
 const EMAIL = "accuratetradelinks@gmail.com";
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Accurate+Trade+Links+Oottukuzhy+Trivandrum";
 
 const columns: { title: string; span: string; links: [string, string][] }[] = [
-  {
-    title: "Products",
-    span: "lg:col-span-3",
-    links: [
-      ["Weighing scales", "/products?cat=weighing-scale"],
-      ["Billing solutions", "/products?cat=billing-solutions"],
-      ["Printing scales", "/products?cat=printing-scales"],
-      ["Counting machines", "/products?cat=counting"],
-      ["Sealing machines", "/products?cat=sealing"],
-      ["Labelling systems", "/products?cat=labelling"],
-      ["Filling machines", "/products?cat=filling"],
-    ],
-  },
   {
     title: "Services",
     span: "lg:col-span-2",
@@ -145,6 +133,10 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
             </dl>
           </div>
 
+          <nav aria-label="Products" className="lg:col-span-3">
+            <h3 className="text-sm text-white/40">Products</h3>
+            <FooterCategories />
+          </nav>
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title} className={col.span}>
               <h3 className="text-sm text-white/40">{col.title}</h3>

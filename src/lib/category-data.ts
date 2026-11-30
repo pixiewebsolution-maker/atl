@@ -1,5 +1,6 @@
-import { WooCategory } from "./woocommerce-categories";
+import type { WooCategory } from "./woocommerce-categories";
 import { getCategoryRank } from "./category-order";
+import { slugSpellings } from "./category-aliases";
 import { decodeEntities } from "./html";
 
 export interface CategoryNode {
@@ -73,6 +74,20 @@ export function buildCategoryTree(categories: WooCategory[]): CategoryNode[] {
   sortLevel(tree, "root");
 
   return tree;
+}
+
+/** Finds a category anywhere in a tree by its slug. */
+export function findCategory(tree: CategoryNode[], slug: string): CategoryNode | null {
+  for (const node of tree) {
+    const found = node.slug === slug ? node : findCategory(node.children ?? [], slug);
+    if (found) return found;
+  }
+  return null;
+}
+
+/** The slug a category has in WordPress now, given any known spelling, or null if it doesn't exist there. */
+export function liveSlug(tree: CategoryNode[], slug: string): string | null {
+  return [slug, ...slugSpellings(slug)].find((s) => findCategory(tree, s)) ?? null;
 }
 
 // Helper to get all descendant slugs for a given slug in the tree

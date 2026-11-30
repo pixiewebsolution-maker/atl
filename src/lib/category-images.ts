@@ -1,8 +1,9 @@
-import { catalogueKey } from "./category-fallback";
+import { canonicalSlug } from "./category-aliases";
 
-// Photo for each main product range, keyed by catalogue slug.
+// Photo for each main product range, keyed by category slug (see category-aliases.ts).
+// Only used for categories that exist in WordPress; one without a photo here gets an icon.
 const IMAGES: Record<string, string> = {
-  "weighing-scale": "/images/categories/Weighing Systems.png",
+  weighing: "/images/categories/Weighing Systems.png",
   "billing-solutions": "/images/categories/Billing Solutions.png",
   "printing-scales": "/images/categories/Printing Scales.png",
   counting: "/images/categories/Counting Machines.png",
@@ -14,5 +15,5 @@ const IMAGES: Record<string, string> = {
 
 /** The range photo for a category, whatever spelling of its slug WordPress uses. */
 export function categoryImage(slug: string): string | undefined {
-  return IMAGES[catalogueKey(slug)];
+  return IMAGES[canonicalSlug(slug)];
 }

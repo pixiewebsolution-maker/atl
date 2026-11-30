@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -9,8 +9,8 @@ import {
   Search, ChevronDown, Phone, MessageCircle, MapPin, ArrowRight, ArrowUpRight, Plus,
   Scale, Receipt, Printer, Package, Hash, Tag, Droplets, MoreHorizontal,
 } from "lucide-react";
-import type { CategoryNode } from "@/lib/category-data";
-import { withCatalogueCategories } from "@/lib/category-fallback";
+import { findCategory, type CategoryNode } from "@/lib/category-data";
+import { useCategories } from "./CategoryProvider";
 import { categoryImage } from "@/lib/category-images";
 import { PHONE_NUMBER, PHONE_DISPLAY, whatsappLink } from "@/lib/contact";
 
@@ -20,24 +20,6 @@ type MenuCategory = {
   href: string;
   items: { label: string; href: string }[];
 };
-
-// Loaded once per browser session: the Navbar remounts on every page, and refetching
-// the category tree each time made navigation feel slow.
-let menuPromise: Promise<CategoryNode[]> | null = null;
-function loadMenuTree() {
-  if (!menuPromise) {
-    menuPromise = fetch("/api/menu")
-      .then((res) => {
-        if (!res.ok) throw new Error(`Menu request failed (${res.status})`);
-        return res.json() as Promise<CategoryNode[]>;
-      })
-      .catch((err) => {
-        menuPromise = null;
-        throw err;
-      });
-  }
-  return menuPromise;
-}
 
 function toMenu(tree: CategoryNode[]): MenuCategory[] {
   return tree.map((cat) => ({
@@ -50,9 +32,6 @@ function toMenu(tree: CategoryNode[]): MenuCategory[] {
     })),
   }));
 }
-
-// Shown immediately, and kept if the live menu can't be loaded.
-const CATALOGUE_MENU = toMenu(withCatalogueCategories());
 
 function CategoryIcon({ slug, className = "h-5 w-5" }: { slug: string; className?: string }) {
   const Icon = slug.includes("weighing")
@@ -84,12 +63,13 @@ const LINKS: { label: string; href: string; mega?: boolean }[] = [
   { label: "Blog", href: "/blog" },
 ];
 
+// Search shortcuts; one is hidden if its category (`slug`) isn't in WordPress.
 const POPULAR = [
-  { label: "Retail scales", href: "/products?cat=weighing&sub=retail-scales" },
-  { label: "Billing machines", href: "/products?cat=billing-solutions" },
-  { label: "Band sealers", href: "/products?cat=sealing&sub=band-sealing" },
-  { label: "Jewellery scales", href: "/products?cat=weighing&sub=jewellery-scale" },
-  { label: "Currency counters", href: "/products?cat=counting" },
+  { label: "Retail scales", slug: "retail-scales", href: "/products?cat=weighing&sub=retail-scales" },
+  { label: "Billing machines", slug: "billing-solutions", href: "/products?cat=billing-solutions" },
+  { label: "Band sealers", slug: "band-sealing", href: "/products?cat=sealing&sub=band-sealing" },
+  { label: "Jewellery scales", slug: "jewellery-scale", href: "/products?cat=weighing&sub=jewellery-scale" },
+  { label: "Currency counters", slug: "counting", href: "/products?cat=counting" },
 ];
 
 // Pages that open with a dark hero: the nav stays transparent over it until you scroll.
@@ -104,17 +84,12 @@ export default function Navbar() {
   const [productsOpen, setProductsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [menu, setMenu] = useState<MenuCategory[]>(CATALOGUE_MENU);
+  const categories = useCategories();
+  const menu = useMemo(() => toMenu(categories), [categories]);
   const [activeCat, setActiveCat] = useState(0);
 
   const pathname = usePathname();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    loadMenuTree()
-      .then((tree) => tree.length && setMenu(toMenu(tree)))
-      .catch((error) => console.warn("Using the built-in category menu; live menu failed to load", error));
-  }, []);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
@@ -593,6 +568,9 @@ function SearchDialog({ menu, onClose }: { menu: MenuCategory[]; onClose: () => 
   const router = useRouter();
   const [query, setQuery] = useState("");
 
+  const categories = useCategories();
+  const popular = POPULAR.filter((p) => findCategory(categories, p.slug));
+
   function submit(e: React.FormEvent) {
     e.preventDefault();
     const q = query.trim();
@@ -642,9 +620,9 @@ function SearchDialog({ menu, onClose }: { menu: MenuCategory[]; onClose: () => 
         </form>
 
         <div className="p-5">
-          <p className="text-xs font-semibold text-muted-foreground">Popular</p>
+          {popular.length > 0 && <p className="text-xs font-semibold text-muted-foreground">Popular</p>}
           <div className="mt-3 flex flex-wrap gap-2">
-            {POPULAR.map((p) => (
+            {popular.map((p) => (
               <Link
                 key={p.href}
                 href={p.href}
@@ -656,7 +634,7 @@ function SearchDialog({ menu, onClose }: { menu: MenuCategory[]; onClose: () => 
             ))}
           </div>
 
-          <p className="mt-6 text-xs font-semibold text-muted-foreground">Categories</p>
+          {menu.length > 0 && <p className="mt-6 text-xs font-semibold text-muted-foreground">Categories</p>}
           <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
             {menu.map((cat) => (
               <li key={cat.slug}>

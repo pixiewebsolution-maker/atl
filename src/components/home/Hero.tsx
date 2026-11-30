@@ -6,8 +6,9 @@ import TextLoop from "@/components/motion/TextLoop";
 import CountUp from "@/components/motion/CountUp";
 import Magnetic from "@/components/motion/Magnetic";
 import DotField from "@/components/motion/DotField";
-import { withCatalogueCategories } from "@/lib/category-fallback";
+import { getCategoryTree } from "@/lib/category-tree";
 import { categoryImage } from "@/lib/category-images";
+import { iconFor } from "@/lib/product-icon";
 
 const customers = ["supermarket.", "bakery.", "jeweller.", "pharmacy.", "factory.", "warehouse."];
 
@@ -18,14 +19,21 @@ const stats: { value: React.ReactNode; label: string }[] = [
   { value: <CountUp to={5000} suffix="+" />, label: "Active AMC contracts" },
 ];
 
-// The eight product ranges, riding the conveyor under the search.
-const ranges = withCatalogueCategories()
-  .map((c) => ({ title: c.title, slug: c.slug, count: c.children?.length ?? 0, image: categoryImage(c.slug) }))
-  .filter((r): r is typeof r & { image: string } => !!r.image);
-
 // Centred hero over a pointer-reactive dot field, with the product ranges gliding past on a
 // tilted conveyor belt below the search, and the stats underneath.
-export default function Hero() {
+export default async function Hero() {
+  // The main WordPress categories, riding the conveyor under the search.
+  const ranges = (await getCategoryTree()).map((c) => ({
+    title: c.title,
+    slug: c.slug,
+    count: c.children?.length ?? 0,
+    image: categoryImage(c.slug),
+    Icon: iconFor(c.title),
+  }));
+  // The belt loops by sliding half its length, so each half needs at least 8 cards to stay
+  // wider than the screen: with fewer ranges, they repeat.
+  const half = ranges.length ? Array.from({ length: Math.ceil(8 / ranges.length) }, () => ranges).flat() : [];
+
   return (
     <section className="relative isolate overflow-hidden bg-[#080c15] text-white">
       <DotField className="absolute inset-0 -z-10 h-full w-full [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_40%,transparent)]" />
@@ -80,24 +88,33 @@ export default function Hero() {
       </div>
 
       {/* Conveyor: the ranges glide past on a belt tilted away from the viewer. Pauses on hover. */}
+      {half.length > 0 && (
       <div className="animate-blur-in relative mt-14 lg:mt-20" style={{ animationDelay: "0.85s" }}>
         <div className="mask-fade-x [perspective:1400px]">
           <div className="group/belt [transform:rotateX(14deg)] [transform-origin:50%_100%]">
             <ul className="flex w-max animate-marquee pb-6 group-hover/belt:[animation-play-state:paused] [--marquee-duration:60s]">
-              {[...ranges, ...ranges].map((r, i) => (
+              {[...half, ...half].map((r, i) => (
                 <li key={`${r.slug}-${i}`} aria-hidden={i >= ranges.length || undefined} className="pr-4">
                   <Link
                     href={`/products?cat=${r.slug}`}
                     tabIndex={i >= ranges.length ? -1 : undefined}
                     className="group relative block h-[200px] w-[260px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] sm:h-[230px] sm:w-[300px]"
                   >
-                    <Image
-                      src={r.image}
-                      alt=""
-                      fill
-                      sizes="300px"
-                      className="object-cover opacity-80 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:opacity-100"
-                    />
+                    {r.image ? (
+                      <Image
+                        src={r.image}
+                        alt=""
+                        fill
+                        sizes="300px"
+                        className="object-cover opacity-80 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:opacity-100"
+                      />
+                    ) : (
+                      <r.Icon
+                        aria-hidden
+                        strokeWidth={1.25}
+                        className="absolute left-1/2 top-[38%] h-16 w-16 -translate-x-1/2 -translate-y-1/2 text-white/25"
+                      />
+                    )}
                     <span className="absolute inset-0 bg-gradient-to-t from-[#080c15] via-[#080c15]/45 to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-left">
                       <span>
@@ -119,6 +136,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      )}
 
       <div className="container mx-auto pb-14 lg:pb-16">
         <dl className="mt-12 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-y-8 border-t border-white/10 pt-8 lg:pt-10 text-center">
