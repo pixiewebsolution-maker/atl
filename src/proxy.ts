@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const token = request.cookies.get('wp_jwt')?.value;
   const isLoginPage = request.nextUrl.pathname === '/engineer/login';
   const isEngineerRoute = request.nextUrl.pathname.startsWith('/engineer');

@@ -20,7 +20,8 @@ export default async function RootLayout({
   const categories = await getCategoryTree();
 
   return (
-    <html lang="en">
+    // data-scroll-behavior: page changes jump straight to the top; smooth scrolling is only for links within a page.
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         className={`font-sans antialiased min-h-screen bg-background text-foreground flex flex-col`}
       >

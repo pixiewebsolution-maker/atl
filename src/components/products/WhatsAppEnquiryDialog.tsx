@@ -33,7 +33,9 @@ export function WhatsAppEnquiryDialog({
   const errorId = useId();
   // Latest onClose without re-running the open effect (which would reset the field) on every render.
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   // On open: prefill the last location used, focus the field, lock scroll, close on Escape,
   // keep Tab inside, and give focus back to the button that opened it on close.
