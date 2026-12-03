@@ -8,7 +8,7 @@ import { getWooCommerceAttributes, WooAttribute, type FacetCounts } from "@/lib/
 import { getDescendantSlugs, liveSlug } from "@/lib/category-data";
 import { getCategoryTree } from "@/lib/category-tree";
 import { decodeEntities } from "@/lib/html";
-import { getPricing, normalizeTerm } from "@/lib/product-utils";
+import { getPriceNote, getPricing, normalizeTerm } from "@/lib/product-utils";
 import { FilterSidebar } from "@/components/products/FilterSidebar";
 import { ProductGrid, MappedProduct } from "@/components/products/ProductGrid";
 import { FilterProvider } from "@/components/products/FilterProvider";
@@ -80,7 +80,7 @@ export default async function ProductsPage({
 
   // Only the fields the listing uses: full product objects (descriptions etc.) are ~10x larger.
   let categoryMissing = false;
-  let wcQuery = "status=publish&_fields=id,name,type,price,regular_price,sale_price,price_html,images,categories,attributes";
+  let wcQuery = "status=publish&_fields=id,name,type,price,regular_price,sale_price,price_html,short_description,images,categories,attributes";
   if (activeSlug) {
     const slugsToLookup = Array.from(new Set([activeSlug, ...getDescendantSlugs(wooCategories, activeSlug)]));
     const categoryIds = await resolveSlugsToIds(slugsToLookup);
@@ -106,7 +106,9 @@ export default async function ProductsPage({
 
   // 4. Map products, indexing their global-attribute term names for filtering
   const listed: ListedProduct[] = products.map((p: any) => {
-    const { price, mrp } = getPricing(p);
+    const priceNote = getPriceNote(p.short_description);
+    // "Price on request" products show no price, and the price filter treats them as unpriced.
+    const { price, mrp } = priceNote === "request" ? { price: null, mrp: null } : getPricing(p);
     const brandAttr = p.attributes?.find((a: any) => a.name?.toLowerCase() === "brand");
     const termNames: Record<number, Set<string>> = {};
     (p.attributes ?? []).forEach((a: any) => {
@@ -121,6 +123,7 @@ export default async function ProductsPage({
       brand: decodeEntities(brandAttr?.options?.[0]) || decodeEntities(p.brands?.[0]?.name) || "Generic",
       price: price ?? 0,
       mrp,
+      priceNote,
       image: p.images?.[0]?.src || "",
       capacity: "-",
       accuracy: "-",
@@ -199,7 +202,7 @@ export default async function ProductsPage({
           }
           title={searchParam ? `Results for “${searchParam}”` : activeCategoryName ?? "Every machine we sell,"}
           accent={searchParam || activeCategoryName ? undefined : "in one place."}
-          intro="Weighing, billing, printing, counting, sealing, labelling and filling equipment from 50+ brands. Prices include GST."
+          intro="Weighing, billing, printing, counting, sealing, labelling and filling equipment from 50+ brands."
         />
 
         <div className="container mx-auto py-10 lg:py-14">

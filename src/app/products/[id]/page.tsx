@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import ProductDetailClient, { type RelatedProduct } from "./ProductDetailClient";
 import { fetchWooCommerce } from "@/lib/woocommerce";
 import { decodeEntities } from "@/lib/html";
-import { getPricing } from "@/lib/product-utils";
+import { getPriceNote, getPricing } from "@/lib/product-utils";
 import { getProductDownloads, stripDescriptionFiles } from "@/lib/product-downloads";
 import { getWooCommerceCategories } from "@/lib/woocommerce-categories";
 import { getDescendantSlugs } from "@/lib/category-data";
@@ -33,10 +33,12 @@ async function getRelatedProducts(product: any): Promise<RelatedProduct[]> {
     }
     return items.map((p) => {
       const capacity = p.attributes?.find((a: any) => /capacity/i.test(a.name));
+      const priceNote = getPriceNote(p.short_description);
       return {
         id: p.id,
         name: decodeEntities(p.name),
-        ...getPricing(p),
+        ...(priceNote === "request" ? { price: null, mrp: null } : getPricing(p)),
+        priceNote,
         image: p.images?.[0]?.src ?? null,
         spec: capacity ? capacity.options.map(decodeEntities).join(" / ") : null,
       };

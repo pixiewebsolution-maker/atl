@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { decodeEntities } from "@/lib/html";
 import { PHONE_DISPLAY, PHONE_NUMBER, whatsappLink } from "@/lib/contact";
-import { formatINR, getPricing, sortOptions } from "@/lib/product-utils";
+import { formatINR, getPriceNote, getPricing, gstLabel, sortOptions, type PriceNote } from "@/lib/product-utils";
 import { iconFor } from "@/lib/product-icon";
 import type { ProductDownload } from "@/lib/product-downloads";
 import { WhatsAppEnquiryDialog, type EnquiryLine } from "@/components/products/WhatsAppEnquiryDialog";
@@ -36,6 +36,7 @@ export interface RelatedProduct {
   name: string;
   price: number | null;
   mrp: number | null;
+  priceNote: PriceNote;
   image: string | null;
   spec: string | null;
 }
@@ -145,12 +146,17 @@ export default function ProductDetailClient({
   );
 
   /* price */
+  // The line at the end of the short description says whether the price includes GST, or that the
+  // price is given on request (then no price shows). Variations use the parent product's line.
+  const priceNote = getPriceNote(product.short_description);
+  const onRequest = priceNote === "request";
+  const gst = gstLabel(priceNote);
   const variationPrices = variations.map((v) => Number(v.price)).filter((p) => p > 0);
   const minPrice = variationPrices.length ? Math.min(...variationPrices) : null;
   const maxPrice = variationPrices.length ? Math.max(...variationPrices) : null;
   const basePrice = Number(selectedVariation?.price ?? product.price) || null;
   const showFrom = !selectedVariation && minPrice !== null && maxPrice !== null && minPrice !== maxPrice;
-  const displayPrice = showFrom ? minPrice : basePrice;
+  const displayPrice = onRequest ? null : showFrom ? minPrice : basePrice;
   // MRP (regular price) of whatever is currently priced: the chosen variation, or the product itself
   const mrpRaw = showFrom ? null : getPricing(selectedVariation ?? product).mrp;
   const mrp = mrpRaw && displayPrice && mrpRaw > displayPrice ? mrpRaw : null;
@@ -206,8 +212,10 @@ export default function ProductDetailClient({
       .filter((a) => selected[a.name])
       .map((a) => ({ label: decodeEntities(a.name), value: selected[a.name] })),
     ...(displayPrice
-      ? [{ label: "Price", value: `${showFrom ? "From " : ""}${formatINR(displayPrice)} (Incl. GST)` }]
-      : []),
+      ? [{ label: "Price", value: `${showFrom ? "From " : ""}${formatINR(displayPrice)}${gst ? ` (${gst})` : ""}` }]
+      : onRequest
+        ? [{ label: "Price", value: "On request" }]
+        : []),
   ];
   const notChosen = variationAttrs.filter((a) => !selected[a.name]).map((a) => decodeEntities(a.name).toLowerCase());
   const enquiryHint = notChosen.length
@@ -320,17 +328,25 @@ export default function ProductDetailClient({
                       MRP <s>{formatINR(mrp)}</s>
                     </span>
                   )}
-                  <span className="basis-full text-sm text-muted-foreground">
-                    Incl. GST
-                    {mrp && (
-                      <span className="font-semibold text-emerald-700">
-                        {" · "}You save {formatINR(mrp - displayPrice)} ({Math.round(((mrp - displayPrice) / mrp) * 100)}%)
-                      </span>
-                    )}
-                  </span>
+                  {(gst || mrp) && (
+                    <span className="basis-full text-sm text-muted-foreground">
+                      {gst}
+                      {gst && mrp && " · "}
+                      {mrp && (
+                        <span className="font-semibold text-emerald-700">
+                          You save {formatINR(mrp - displayPrice)} ({Math.round(((mrp - displayPrice) / mrp) * 100)}%)
+                        </span>
+                      )}
+                    </span>
+                  )}
                 </>
               ) : (
-                <span className="font-heading text-2xl font-bold text-foreground">Price on request</span>
+                <>
+                  <span className="font-heading text-2xl font-bold text-foreground">Price on request</span>
+                  {onRequest && (
+                    <span className="basis-full text-sm text-muted-foreground">Send us an enquiry for the latest price.</span>
+                  )}
+                </>
               )}
             </div>
 
@@ -621,6 +637,9 @@ export default function ProductDetailClient({
                         </span>
                         {item.mrp && (
                           <s className="text-sm text-muted-foreground tabular-nums">{formatINR(item.mrp)}</s>
+                        )}
+                        {item.price && gstLabel(item.priceNote) && (
+                          <span className="basis-full text-xs text-muted-foreground">{gstLabel(item.priceNote)}</span>
                         )}
                       </p>
                     </div>

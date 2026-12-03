@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { formatINR } from "@/lib/product-utils";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { formatINR, gstLabel, type PriceNote } from "@/lib/product-utils";
 import { whatsappLink } from "@/lib/contact";
 import { iconFor } from "@/lib/product-icon";
 
@@ -12,6 +12,7 @@ export interface MappedProduct {
   brand: string;
   price: number;
   mrp?: number | null; // regular price, shown struck through when above the selling price
+  priceNote: PriceNote; // from the short description: decides the GST label, or "Price on request"
   image: string; // empty when the product has no photo
   capacity: string;
   accuracy: string;
@@ -47,58 +48,67 @@ export function ProductGrid({ products }: { products: MappedProduct[] }) {
 
   return (
     <ul className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
-      {products.map((product) => (
-        <li key={product.id}>
-          <Link
-            href={`/products/${product.id}`}
-            className="group flex h-full flex-col rounded-2xl bg-white p-2 sm:p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(18,26,43,0.25)]"
-          >
-            <div className="relative aspect-square overflow-hidden rounded-xl bg-muted/60">
-              {product.image ? (
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain p-4 mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                />
-              ) : (
-                <NoPhoto name={`${product.name} ${product.category}`} />
-              )}
-              <ArrowUpRight className="absolute right-3 top-3 h-5 w-5 text-secondary opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100 group-hover:text-primary" />
-            </div>
-            <div className="flex flex-1 flex-col p-3 sm:p-4">
-              {product.brand !== "Generic" && <p className="text-xs sm:text-sm text-muted-foreground">{product.brand}</p>}
-              <h3 className="mt-1 font-semibold leading-snug tracking-[-0.02em] text-secondary sm:text-lg line-clamp-2">{product.name}</h3>
-              {product.capacity !== "-" && (
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {product.capacity} · {product.accuracy}
-                </p>
-              )}
-              <div className="mt-auto pt-4">
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-secondary tabular-nums">
-                    {product.price > 0 ? formatINR(product.price) : "Price on request"}
-                  </span>
-                  {product.mrp && (
-                    <span className="text-xs sm:text-sm text-muted-foreground tabular-nums">
-                      MRP <s>{formatINR(product.mrp)}</s>
-                    </span>
-                  )}
-                </div>
-                {product.price > 0 && (
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    Incl. GST
-                    {product.mrp && (
-                      <span className="font-semibold text-emerald-700"> · Save {formatINR(product.mrp - product.price)}</span>
-                    )}
+      {products.map((product) => {
+        const gst = product.price > 0 ? gstLabel(product.priceNote) : null;
+        const save = product.price > 0 && product.mrp ? product.mrp - product.price : null;
+        return (
+          <li key={product.id}>
+            <Link
+              href={`/products/${product.id}`}
+              className="group flex h-full flex-col rounded-2xl bg-white p-2 sm:p-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(18,26,43,0.25)]"
+            >
+              <div className="relative aspect-square overflow-hidden rounded-xl bg-muted/60">
+                {product.image ? (
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain p-4 mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
+                ) : (
+                  <NoPhoto name={`${product.name} ${product.category}`} />
+                )}
+                <ArrowUpRight className="absolute right-3 top-3 h-5 w-5 text-secondary opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100 group-hover:text-primary" />
+              </div>
+              <div className="flex flex-1 flex-col p-3 sm:p-4">
+                {product.brand !== "Generic" && <p className="text-xs sm:text-sm text-muted-foreground">{product.brand}</p>}
+                <h3 className="mt-1 font-semibold leading-snug tracking-[-0.02em] text-secondary sm:text-lg line-clamp-2">{product.name}</h3>
+                {product.capacity !== "-" && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {product.capacity} · {product.accuracy}
                   </p>
                 )}
+                <div className="mt-auto pt-4">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-secondary tabular-nums">
+                      {product.price > 0 ? formatINR(product.price) : "Price on request"}
+                    </span>
+                    {product.mrp && (
+                      <span className="text-xs sm:text-sm text-muted-foreground tabular-nums">
+                        MRP <s>{formatINR(product.mrp)}</s>
+                      </span>
+                    )}
+                  </div>
+                  {(gst || save) && (
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {gst}
+                      {gst && save && " · "}
+                      {save && <span className="font-semibold text-emerald-700">Save {formatINR(save)}</span>}
+                    </p>
+                  )}
+                  {/* The enquiry button is on the product page, which the whole card opens. */}
+                  {product.priceNote === "request" && (
+                    <p className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary">
+                      Enquire <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          </Link>
-        </li>
-      ))}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }

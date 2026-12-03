@@ -29,6 +29,27 @@ export function normalizeTerm(value: string) {
   return decodeEntities(value).trim().toLowerCase();
 }
 
+/**
+ * What a product's price means, from the line at the end of its WooCommerce short description:
+ * "Price is inclusive of GST.", "Price is exclusive of GST." or "Price on request – send us an enquiry."
+ * null when the description has none of them. Variable products use the parent's description.
+ */
+export type PriceNote = "incl" | "excl" | "request" | null;
+
+export function getPriceNote(shortDescription: string | null | undefined): PriceNote {
+  if (!shortDescription) return null;
+  const text = decodeEntities(shortDescription.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").toLowerCase();
+  if (text.includes("price on request")) return "request";
+  if (text.includes("price is inclusive of gst")) return "incl";
+  if (text.includes("price is exclusive of gst")) return "excl";
+  return null;
+}
+
+// Label shown beside the price, or null for no label.
+export function gstLabel(note: PriceNote): string | null {
+  return note === "incl" ? "Incl. GST" : note === "excl" ? "Excl. GST" : null;
+}
+
 const toNum = (v: unknown) => {
   const n = Number(v);
   return Number.isFinite(n) && n > 0 ? n : null;
