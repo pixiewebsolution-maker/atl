@@ -195,21 +195,13 @@ export default function Navbar() {
                   : "h-[72px] border border-transparent px-0"
               }`}
             >
-              <Link href="/" className="flex flex-shrink-0 items-center gap-2.5 sm:gap-3">
+              {/* The logo carries the company name, so it's shown large: nearly the bar's full height */}
+              <Link href="/" aria-label="Accurate Trade Links home" className="flex-shrink-0">
                 <img
                   src="/images/logo.png"
-                  alt=""
-                  className={`w-auto object-contain transition-all duration-500 ${floating ? "h-9" : "h-10 md:h-11"}`}
+                  alt="Accurate Trade Links"
+                  className={`w-auto object-contain transition-all duration-500 ${floating ? "h-12" : "h-16 lg:h-[68px]"}`}
                 />
-                {/* The company name beside the logo (two lines on phones) */}
-                <span
-                  className={`font-heading text-[15px] sm:text-[17px] font-semibold leading-[1.1] tracking-[-0.02em] transition-colors duration-500 ${
-                    dark ? "text-white" : "text-secondary"
-                  }`}
-                >
-                  Accurate <br className="sm:hidden" />
-                  Trade Links
-                </span>
               </Link>
 
               {/* Desktop links, with a pill that slides to whichever link you point at */}

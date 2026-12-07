@@ -38,14 +38,8 @@ export default async function Hero() {
     <section className="relative isolate overflow-hidden bg-[#080c15] text-white">
       <HeroBackground />
 
-      <div className="container mx-auto pt-[120px] lg:pt-[152px] text-center">
+      <div className="container mx-auto pt-[136px] lg:pt-[176px] text-center">
         <div className="mx-auto max-w-[66rem]">
-          {/* The company name, first thing above the headline */}
-          <p className="animate-blur-in mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#080c15]/50 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur-md">
-            <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-[#ff4b56]" />
-            {/* The town is left out on phones so the pill stays on one line */}
-            Accurate Trade Links · <span className="hidden sm:inline">Thiruvananthapuram, </span>since 2000
-          </p>
           <h1 className="font-display text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.04]">
             <BlurText text="Weighing Scales, Billing, Counting & Packing Machines for every" delay={0.1} />
             {/* The rotating word gets its own line, centred, so the headline never has a gap in it.

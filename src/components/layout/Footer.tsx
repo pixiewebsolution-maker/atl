@@ -96,9 +96,8 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
         {/* Contact details and links */}
         <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-x-6 gap-y-12 py-16 ${cta ? "" : "lg:pt-24"}`}>
           <div className="col-span-2 md:col-span-4 lg:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <img src="/images/logo.png" alt="" className="h-10 w-auto" />
-              <span className="font-heading text-lg font-semibold tracking-[-0.02em] text-white">Accurate Trade Links</span>
+            <Link href="/" aria-label="Accurate Trade Links home" className="inline-block">
+              <img src="/images/logo.png" alt="Accurate Trade Links" className="h-24 w-auto" />
             </Link>
             <dl className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-6 text-[15px]">
               <div>
