@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import SpotlightCard from "@/components/motion/SpotlightCard";
+import { BRANDS } from "@/lib/brands";
 
 export const metadata: Metadata = {
   title: "Brands | Accurate Trade Links",
@@ -57,8 +58,6 @@ const brands = [
   },
 ];
 
-// The other brands on the home page strip.
-const moreBrands = ["ATL Casio", "Essae", "Phoenix", "Mettler Toledo", "Scangle", "Yes Weigh", "Wepsol", "Contech", "Maxsell", "Adler"];
 
 export default function BrandsPage() {
   return (
@@ -73,7 +72,28 @@ export default function BrandsPage() {
 
       <section className="py-20 lg:py-28">
         <div className="container mx-auto">
-          <ul className="grid md:grid-cols-2 gap-5">
+          {/* The brands' own logos, each opening a search for its products */}
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            {BRANDS.map((b, i) => (
+              <Reveal as="li" key={b.name} delay={(i % 4) * 0.05}>
+                <Link
+                  href={`/products?q=${encodeURIComponent(b.query)}`}
+                  className="group flex h-full flex-col items-center rounded-2xl border border-secondary/10 bg-white px-4 pb-4 pt-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary/25 hover:shadow-[0_16px_32px_-18px_rgba(18,26,43,0.3)]"
+                >
+                  <span className="flex h-16 w-full items-center justify-center">
+                    <img src={b.logo} alt={b.name} loading="lazy" decoding="async" className="max-h-14 max-w-[150px] object-contain" />
+                  </span>
+                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary">
+                    {b.name} products
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+
+          <h2 className="mt-20 lg:mt-28 border-t border-secondary/15 pt-10 text-sm text-muted-foreground">Also supplied and serviced</h2>
+          <ul className="mt-6 grid md:grid-cols-2 gap-5">
             {brands.map((b, i) => (
               <Reveal as="li" key={b.name} delay={(i % 2) * 0.08}>
                 <SpotlightCard className="h-full rounded-3xl border border-secondary/10 bg-white transition-colors hover:border-secondary/25">
@@ -101,20 +121,6 @@ export default function BrandsPage() {
               </Reveal>
             ))}
           </ul>
-
-          <Reveal className="mt-20 lg:mt-28 border-t border-secondary/15 pt-10">
-            <h2 className="text-sm text-muted-foreground">Also supplied and serviced</h2>
-            <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[clamp(1.5rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] text-secondary/40">
-              {moreBrands.map((name, i) => (
-                <li key={name} className="flex items-center gap-6">
-                  <Link href={`/products?q=${encodeURIComponent(name)}`} className="transition-colors hover:text-secondary">
-                    {name}
-                  </Link>
-                  {i < moreBrands.length - 1 && <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-primary/60" />}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
       </section>
 

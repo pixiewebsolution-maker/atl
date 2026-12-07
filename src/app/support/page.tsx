@@ -18,8 +18,8 @@ const channels = [
     icon: Phone,
     title: "Customer care",
     text: "Product queries, complaints or general help. Mon–Sat, 9 AM to 6 PM.",
-    action: "Call 0471 2334553",
-    href: "tel:04712334553",
+    action: `Call ${PHONE_DISPLAY}`,
+    href: `tel:${PHONE_NUMBER}`,
   },
   {
     icon: MessageCircle,

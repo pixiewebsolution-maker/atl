@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Search } from "lucide-react";
 import BlurText from "@/components/motion/BlurText";
 import TextLoop from "@/components/motion/TextLoop";
@@ -7,14 +6,15 @@ import CountUp from "@/components/motion/CountUp";
 import Magnetic from "@/components/motion/Magnetic";
 import HeroBackground from "./HeroBackground";
 import { getCategoryTree } from "@/lib/category-tree";
-import { categoryImage } from "@/lib/category-images";
+import { categoryImages } from "@/lib/category-images";
+import CategoryPhotos from "@/components/products/CategoryPhotos";
 import { iconFor } from "@/lib/product-icon";
 
-const customers = ["supermarket.", "bakery.", "jeweller.", "pharmacy.", "factory.", "warehouse."];
+const customers = ["supermarket.", "bakery.", "jewellery.", "pharmacy.", "factory.", "warehouse."];
 
 const stats: { value: React.ReactNode; label: string }[] = [
-  { value: "2003", label: "Serving Kerala since" },
-  { value: <CountUp to={100000} suffix="+" />, label: "Customers" },
+  { value: "2000", label: "Serving Kerala since" },
+  { value: <CountUp to={500000} suffix="+" />, label: "Customers" },
   { value: <CountUp to={50} suffix="+" />, label: "Brands supplied" },
   { value: <CountUp to={5000} suffix="+" />, label: "Active AMC contracts" },
 ];
@@ -27,7 +27,7 @@ export default async function Hero() {
     title: c.title,
     slug: c.slug,
     count: c.children?.length ?? 0,
-    image: categoryImage(c.slug),
+    images: categoryImages(c.slug),
     Icon: iconFor(c.title),
   }));
   // The belt loops by sliding half its length, so each half needs at least 8 cards to stay
@@ -39,12 +39,14 @@ export default async function Hero() {
       <HeroBackground />
 
       <div className="container mx-auto pt-[136px] lg:pt-[176px] text-center">
-        <div className="mx-auto max-w-[62rem]">
-          <h1 className="font-display text-[clamp(2.5rem,6vw,5.4rem)] leading-[1.02]">
-            <BlurText text="Scales, billing & packing machines for every" delay={0.1} />{" "}
-            {/* Words are centred inside the reserved width so the line stays balanced.
+        <div className="mx-auto max-w-[66rem]">
+          <h1 className="font-display text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.04]">
+            <BlurText text="Weighing Scales, Billing, Counting & Packing Machines for every" delay={0.1} />
+            {/* The rotating word gets its own line, centred, so the headline never has a gap in it.
                 Lighter than the brand red, which is too dark to read over the photos. */}
-            <TextLoop words={customers} className="justify-items-center text-[#ff4b56]" />
+            <span className="block">
+              <TextLoop words={customers} className="justify-items-center text-[#ff4b56]" />
+            </span>
           </h1>
 
           <div className="animate-blur-in" style={{ animationDelay: "0.55s" }}>
@@ -97,13 +99,11 @@ export default async function Hero() {
                     tabIndex={i >= ranges.length ? -1 : undefined}
                     className="group relative block h-[200px] w-[260px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] sm:h-[230px] sm:w-[300px]"
                   >
-                    {r.image ? (
-                      <Image
-                        src={r.image}
-                        alt=""
-                        fill
+                    {r.images.length > 0 ? (
+                      <CategoryPhotos
+                        images={r.images}
                         sizes="300px"
-                        className="object-cover opacity-80 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:opacity-100"
+                        className="opacity-80 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:opacity-100"
                       />
                     ) : (
                       <r.Icon

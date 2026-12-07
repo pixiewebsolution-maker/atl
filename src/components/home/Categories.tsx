@@ -1,14 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getCategoryTree } from "@/lib/category-tree";
-import { categoryImage } from "@/lib/category-images";
+import { categoryImages } from "@/lib/category-images";
+import CategoryPhotos from "@/components/products/CategoryPhotos";
 import { iconFor } from "@/lib/product-icon";
 import SectionHeader from "./SectionHeader";
 import Reveal from "@/components/motion/Reveal";
 import SpotlightCard from "@/components/motion/SpotlightCard";
-
-
 
 
 const LG_SPAN = ["", "lg:col-span-1", "lg:col-span-2", "lg:col-span-3", "lg:col-span-4"];
@@ -26,14 +24,14 @@ function tileClass(i: number, total: number) {
 
 export default async function Categories() {
   // Every main WordPress category; one without a photo shows an icon instead.
-  const ranges = (await getCategoryTree()).map((c) => ({ ...c, image: categoryImage(c.slug), Icon: iconFor(c.title) }));
+  const ranges = (await getCategoryTree()).map((c) => ({ ...c, images: categoryImages(c.slug), Icon: iconFor(c.title) }));
   if (ranges.length === 0) return null;
 
   return (
     <section className="py-20 lg:py-28 bg-white">
       <div className="container mx-auto">
         <SectionHeader
-          title={<>Everything you weigh, bill, pack and label.</>}
+          title={<>Everything you weigh, bill, count, pack and label.</>}
           intro="Every product range from one supplier, with installation and service included."
           link={{ href: "/products", text: "Browse all products" }}
         />
@@ -50,13 +48,11 @@ export default async function Categories() {
               <Reveal as="li" key={cat.slug} delay={(i % 4) * 0.06} className={tileClass(i, ranges.length)}>
                 <SpotlightCard className="h-full rounded-2xl bg-secondary" color="rgba(255,255,255,0.14)">
                   <Link href={`/products?cat=${cat.slug}`} className="group relative block h-full">
-                    {cat.image ? (
-                      <Image
-                        src={cat.image}
-                        alt=""
-                        fill
+                    {cat.images.length > 0 ? (
+                      <CategoryPhotos
+                        images={cat.images}
                         sizes={`(min-width: 1024px) ${desktopWidth}vw, ${big || last ? 100 : 50}vw`}
-                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                        className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                       />
                     ) : (
                       <cat.Icon

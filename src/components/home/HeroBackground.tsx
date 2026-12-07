@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { categoryImage } from "@/lib/category-images";
 
-// Scales, billing and packing machines, like the headline. The billing screen is bright and sits
-// right behind the text, so that photo is dimmed more than the others. The weighing photo is zoomed
-// from the left to crop out the crane scale on its right, which isn't in the catalogue.
+// Scales, billing and packing machines, like the headline (each range's main photo).
 const SLIDES = [
-  { slug: "weighing", look: "origin-left scale-[1.28]" },
-  { slug: "billing-solutions", look: "brightness-[0.62]" },
+  { slug: "weighing", look: "" },
+  { slug: "billing-solutions", look: "" },
   { slug: "sealing", look: "" },
-  { slug: "filling", look: "brightness-[0.85]" },
+  { slug: "filling", look: "" },
 ];
 
 // Must match `hero-slide` in globals.css: a 28s loop (7s per photo) with a fade-in over its first 6%.

@@ -219,10 +219,21 @@ body {
 @utility animate-hero-slide {
   animation: hero-slide 28s linear infinite both;
 }
+/* Category photo carousel (CategoryPhotos.tsx): three frames, A B A. Holds on each photo, slides to
+   the next, and jumps from the last A back to the first, which looks the same. */
+@keyframes photo-slide {
+  0%, 40% { transform: translateX(0); }
+  50%, 90% { transform: translateX(-33.3333%); }
+  100% { transform: translateX(-66.6667%); }
+}
+@utility animate-photo-slide {
+  animation: photo-slide 10s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
   .animate-belt { animation: none; }
   .animate-hero-slide { animation: none; }
+  .animate-photo-slide { animation: none; }
 }
 
 /* Gentle hover-float for the hero's glass badges. */

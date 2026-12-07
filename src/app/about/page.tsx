@@ -8,16 +8,16 @@ import CountUp from "@/components/motion/CountUp";
 export const metadata: Metadata = {
   title: "About us | Accurate Trade Links",
   description:
-    "Since 2003, Accurate Trade Links has sold, installed and serviced weighing, billing and packaging equipment for businesses and institutions across Kerala.",
+    "Since 2000, Accurate Trade Links has sold, installed and serviced weighing, billing and packaging equipment for businesses and institutions across Kerala.",
 };
 
 const milestones = [
-  { year: "2003", text: "ATL founded in Thiruvananthapuram with a vision to provide precision weighing solutions." },
+  { year: "2000", text: "ATL founded in Thiruvananthapuram with a vision to provide precision weighing solutions." },
   { year: "2008", text: "Expanded to 5 districts, became authorized CAS and Citizen distributor for Kerala." },
   { year: "2012", text: "Launched AMC division, now serving over 5,000 active contracts across the state." },
   { year: "2016", text: "Added billing, barcode, and POS solutions. Became Epson and Honeywell partner." },
   { year: "2020", text: "Expanded to packaging, filling, and labelling machinery, now a full industrial solutions provider." },
-  { year: "2024", text: "Reached 1,00,000 customers milestone. Launched digital-first service and support platform." },
+  { year: "2024", text: "Crossed 5,00,000 customers. Launched digital-first service and support platform." },
 ];
 
 const principles = [
@@ -42,16 +42,16 @@ export default function AboutPage() {
       <PageHero
         crumbs={[{ label: "About us" }]}
         title="Weighing Kerala's trade"
-        accent="since 2003."
+        accent="since 2000."
         intro="We sell, install and service weighing, billing and packaging equipment for shops, hospitals, factories and government offices across Kerala."
       >
         <dl className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-y-8 border-t border-white/10 pt-8">
           <div className="pr-4">
-            <dd className="font-display text-[2rem] sm:text-4xl lg:text-5xl">2003</dd>
+            <dd className="font-display text-[2rem] sm:text-4xl lg:text-5xl">2000</dd>
             <dt className="mt-2 text-sm text-white/55">Founded in Thiruvananthapuram</dt>
           </div>
           <div className="pl-4 sm:pl-6 border-l border-white/10">
-            <dd className="font-display text-[2rem] sm:text-4xl lg:text-5xl"><CountUp to={100000} suffix="+" /></dd>
+            <dd className="font-display text-[2rem] sm:text-4xl lg:text-5xl"><CountUp to={500000} suffix="+" /></dd>
             <dt className="mt-2 text-sm text-white/55">Customers served</dt>
           </div>
           <div className="lg:pl-6 lg:border-l lg:border-white/10">
@@ -76,12 +76,12 @@ export default function AboutPage() {
             </Reveal>
             <Reveal className="lg:col-span-7 space-y-6 text-lg sm:text-xl leading-relaxed text-muted-foreground" delay={0.08}>
               <p>
-                <span className="font-semibold text-secondary">Accurate Trade Links was founded in 2003</span> with a simple
+                <span className="font-semibold text-secondary">Accurate Trade Links was founded in 2000</span> with a simple
                 mission: to give Kerala&apos;s businesses and institutions reliable, accurate and affordable weighing and
                 measurement equipment.
               </p>
               <p>
-                Today we serve over 1,00,000 customers across retail, healthcare, manufacturing, logistics, government and
+                Today we serve over 5,00,000 customers across retail, healthcare, manufacturing, logistics, government and
                 education, supplying everything from a single retail scale to a complete packing line.
               </p>
             </Reveal>

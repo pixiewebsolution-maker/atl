@@ -159,13 +159,12 @@ export default function Navbar() {
           <div className="container mx-auto flex h-9 items-center justify-between">
             <span className="flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5 text-primary" />
-              Sales, installation &amp; service across Kerala since 2003
+              Sales, Installation, Service and Stamping across Kerala since 2000
             </span>
             <div className="flex items-center gap-6">
               <a href={`tel:${PHONE_NUMBER}`} className="flex items-center gap-1.5 transition-colors hover:text-white">
                 <Phone className="h-3.5 w-3.5" /> {PHONE_DISPLAY}
               </a>
-              <a href="tel:04712334553" className="transition-colors hover:text-white">0471 2334553</a>
               <a
                 href={whatsappLink()}
                 target="_blank"
@@ -196,12 +195,21 @@ export default function Navbar() {
                   : "h-[72px] border border-transparent px-0"
               }`}
             >
-              <Link href="/" aria-label="Accurate Trade Links home" className="flex-shrink-0">
+              <Link href="/" className="flex flex-shrink-0 items-center gap-2.5 sm:gap-3">
                 <img
                   src="/images/logo.png"
-                  alt="Accurate Trade Links"
+                  alt=""
                   className={`w-auto object-contain transition-all duration-500 ${floating ? "h-9" : "h-10 md:h-11"}`}
                 />
+                {/* The company name beside the logo (two lines on phones) */}
+                <span
+                  className={`font-heading text-[15px] sm:text-[17px] font-semibold leading-[1.1] tracking-[-0.02em] transition-colors duration-500 ${
+                    dark ? "text-white" : "text-secondary"
+                  }`}
+                >
+                  Accurate <br className="sm:hidden" />
+                  Trade Links
+                </span>
               </Link>
 
               {/* Desktop links, with a pill that slides to whichever link you point at */}
@@ -278,7 +286,7 @@ export default function Navbar() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="group hidden items-center gap-1.5 rounded-full bg-primary py-2.5 pl-4 pr-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(227,6,19,0.7)] transition-colors hover:bg-[#c00510] sm:flex"
+                  className="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-primary py-2.5 pl-4 pr-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(227,6,19,0.7)] transition-colors hover:bg-[#c00510] sm:flex"
                 >
                   Get a quote
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />

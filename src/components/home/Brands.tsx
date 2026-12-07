@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Marquee from "@/components/motion/Marquee";
-
-const brands = [
-  "ATL Casio", "Essae", "Phoenix", "CAS", "Mettler Toledo", "TSC",
-  "Scangle", "Yes Weigh", "Wepsol", "Contech", "Maxsell", "Adler",
-];
+import { BRANDS } from "@/lib/brands";
 
 export default function Brands() {
   return (
@@ -22,13 +18,10 @@ export default function Brands() {
           </span>
         </Link>
         <Marquee duration={45} className="flex-1 min-w-0">
-          {brands.map((b) => (
-            <span
-              key={b}
-              className="flex items-center gap-10 pr-10 text-2xl font-semibold tracking-[-0.03em] text-secondary/35 whitespace-nowrap"
-            >
-              {b}
-              <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-primary/60" />
+          {/* Each logo sits in the same box, so wide and tall logos look about the same size */}
+          {BRANDS.map((b) => (
+            <span key={b.name} className="flex h-14 w-[150px] shrink-0 items-center justify-center px-3">
+              <img src={b.logo} alt={b.name} loading="lazy" decoding="async" className="max-h-11 max-w-full object-contain" />
             </span>
           ))}
         </Marquee>

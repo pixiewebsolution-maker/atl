@@ -139,7 +139,6 @@ export default function ContactPage() {
                 <dt className="text-sm text-muted-foreground">Call</dt>
                 <dd className="mt-1.5 space-y-0.5 text-lg">
                   <a href={`tel:${PHONE_NUMBER}`} className="block font-semibold text-secondary hover:text-primary transition-colors">{PHONE_DISPLAY}</a>
-                  <a href="tel:04712334553" className="block text-secondary/70 hover:text-primary transition-colors">0471 2334553</a>
                 </dd>
               </div>
               <div className="py-5">

@@ -5,13 +5,13 @@ import Brands from "@/components/home/Brands";
 import Categories from "@/components/home/Categories";
 import IndustriesServed from "@/components/home/IndustriesServed";
 import HowWeWork from "@/components/home/HowWeWork";
-import Testimonials from "@/components/home/Testimonials";
+import Credentials from "@/components/home/Credentials";
 import BlogSection from "@/components/home/BlogSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Accurate Trade Links (ATL) | Precision Weighing, Billing & Industrial Automation Solutions",
-  description: "ATL is Kerala's leading provider of weighing systems, billing solutions, packaging machinery, labelling, filling machines and after-sales service. Trusted by 1,00,000+ customers.",
+  description: "ATL is Kerala's leading provider of weighing systems, billing solutions, packaging machinery, labelling, filling machines and after-sales service. Trusted by 5,00,000+ customers since 2000.",
   keywords: "weighing scales Kerala, billing systems, POS systems, barcode scanners, packaging machinery, industrial automation, ATL",
   openGraph: {
     title: "Accurate Trade Links (ATL)",
@@ -29,7 +29,7 @@ export default function Home() {
       <Categories />
       <HowWeWork />
       <IndustriesServed />
-      <Testimonials />
+      <Credentials />
       <BlogSection />
       <Footer />
     </main>
