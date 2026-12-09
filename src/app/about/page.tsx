@@ -82,7 +82,6 @@ const milestones = [
   { year: "2020", text: "Added two more brands of our own, Yes Weigh and Scangle." },
   { year: "2021", text: "Reached 1,00,000 customers and launched a digital-first service and support platform." },
   { year: "2022", text: "Opened our biggest showroom yet, in Thiruvananthapuram." },
-  { year: "2024", text: "Launched India's first AI weighing scale, and touch weighing scales." },
   { year: "2025", text: "Reached 5,00,000 customers." },
 ];
 

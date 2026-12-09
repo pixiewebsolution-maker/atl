@@ -195,22 +195,21 @@ export default function Navbar() {
                   : "h-[88px] border border-transparent px-0"
               }`}
             >
-              {/* Logo (big enough to read its "Since 2000", also after the bar shrinks on scroll) with the
-                  company name beside it, on two lines on phones */}
-              <Link href="/" className="flex flex-shrink-0 items-center gap-3">
-                <img
-                  src="/images/logo.png"
-                  alt=""
-                  className={`w-auto object-contain transition-all duration-500 ${floating ? "h-14" : "h-14 lg:h-16"}`}
-                />
+              {/* The company name above the logo, centred over it. The logo stays big enough to read its
+                  "Since 2000", also after the bar shrinks on scroll. */}
+              <Link href="/" className="flex flex-shrink-0 flex-col items-center gap-1">
                 <span
-                  className={`font-heading text-base sm:text-lg font-semibold leading-[1.1] tracking-[-0.02em] transition-colors duration-500 ${
+                  className={`whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-500 ${
                     dark ? "text-white" : "text-secondary"
                   }`}
                 >
-                  Accurate <br className="sm:hidden" />
-                  Trade Links
+                  Accurate Trade Links
                 </span>
+                <img
+                  src="/images/logo.png"
+                  alt=""
+                  className={`w-auto object-contain transition-all duration-500 ${floating ? "h-14" : "h-14 lg:h-[60px]"}`}
+                />
               </Link>
 
               {/* Desktop links, with a pill that slides to whichever link you point at */}
