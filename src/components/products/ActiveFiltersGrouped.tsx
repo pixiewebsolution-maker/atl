@@ -17,6 +17,7 @@ export function ActiveFiltersGrouped({ attributes, categoryLabel }: { attributes
   const q = searchParams.get("q");
   const minPrice = searchParams.get("min_price");
   const maxPrice = searchParams.get("max_price");
+  const offers = searchParams.has("offers");
 
   // Identify dynamic attributes
   const activeAttributes: { label: string; slug: string; value: string, termSlug: string }[] = [];
@@ -35,13 +36,23 @@ export function ActiveFiltersGrouped({ attributes, categoryLabel }: { attributes
     }
   });
 
-  const hasAnyFilter = activeCat || q || minPrice || maxPrice || activeAttributes.length > 0;
+  const hasAnyFilter = offers || activeCat || q || minPrice || maxPrice || activeAttributes.length > 0;
 
   if (!hasAnyFilter) return null;
 
   return (
     <div className="mb-5 flex flex-wrap items-center gap-2">
       
+      {/* Offers only */}
+      {offers && (
+        <div className="flex items-center gap-1.5 rounded-full border border-secondary/15 bg-white py-1 pl-3 pr-1.5 text-sm font-medium text-secondary">
+          Offers only
+          <button onClick={() => removeParam("offers")} aria-label="Show all products, not only offers" className="ml-0.5 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-secondary">
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Search */}
       {q && (
         <div className="flex items-center gap-1.5 rounded-full border border-secondary/15 bg-white py-1 pl-3 pr-1.5 text-sm font-medium text-secondary">

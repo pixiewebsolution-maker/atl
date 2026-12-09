@@ -131,12 +131,13 @@ export function useFilterState() {
 }
 
 /**
- * How many filters are applied: the category (whatever its depth), the price range,
+ * How many filters are applied: the category (whatever its depth), offers only, the price range,
  * and each attribute (WooCommerce attribute params start with "pa_"). Tracking params don't count.
  */
 export function countActiveFilters(params: URLSearchParams): number {
   let n = 0;
   if (params.get("cat")) n++;
+  if (params.has("offers")) n++;
   if (params.get("min_price") || params.get("max_price")) n++;
   params.forEach((value, key) => {
     if (key.startsWith("pa_") && value) n++;

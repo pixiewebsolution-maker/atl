@@ -167,13 +167,13 @@ export default function AboutPage() {
               <div className="overflow-hidden rounded-2xl bg-secondary">
                 <img
                   src="/images/about/office.webp"
-                  alt="The Accurate Trade Links corporate office at Future Centre, Oottukuzhy Road, Thiruvananthapuram"
+                  alt="The Accurate Trade Links corporate office at Future Center, Oottukuzhy Road, Thiruvananthapuram"
                   loading="lazy"
                   decoding="async"
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
-              <figcaption className="mt-3 text-sm text-muted-foreground">Our corporate office and showroom at Future Centre, Oottukuzhy Road.</figcaption>
+              <figcaption className="mt-3 text-sm text-muted-foreground">Our corporate office and showroom at Future Center, Oottukuzhy Road.</figcaption>
             </figure>
           </Reveal>
         </div>

@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
 import Brands from "@/components/home/Brands";
+import Offers from "@/components/home/Offers";
 import Categories from "@/components/home/Categories";
 import IndustriesServed from "@/components/home/IndustriesServed";
 import HowWeWork from "@/components/home/HowWeWork";
@@ -25,6 +26,7 @@ export default function Home() {
     <main className="min-h-screen bg-background flex flex-col selection:bg-primary/20 selection:text-primary">
       <Navbar />
       <Hero />
+      <Offers />
       <Brands />
       <Categories />
       <HowWeWork />

@@ -9,7 +9,7 @@ export function whatsappLink(message?: string) {
 }
 
 // Corporate office (also the main showroom).
-export const ADDRESS = "TC 26/640(3), Future Centre, Oottukuzhy Road, Thiruvananthapuram 695001";
+export const ADDRESS = "TC-26-640-27, Future Center, Oottukuzhy Road, Thiruvananthapuram 695001";
 export const MAP_EMBED = "https://www.google.com/maps?q=Accurate+Trade+Links+Oottukuzhy+Thiruvananthapuram&output=embed";
 export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Accurate+Trade+Links+Oottukuzhy+Trivandrum";
 

@@ -8,6 +8,7 @@ import { getWooCommerceAttributes, WooAttribute, type FacetCounts } from "@/lib/
 import { getDescendantSlugs, liveSlug } from "@/lib/category-data";
 import { getCategoryTree } from "@/lib/category-tree";
 import { decodeEntities } from "@/lib/html";
+import { offerTagId } from "@/lib/offers";
 import { getPriceNote, getPricing, normalizeTerm } from "@/lib/product-utils";
 import { FilterSidebar } from "@/components/products/FilterSidebar";
 import { ProductGrid, MappedProduct } from "@/components/products/ProductGrid";
@@ -38,6 +39,8 @@ export default async function ProductsPage({
   const minPriceParam = Number(str("min_price")) || null;
   const maxPriceParam = Number(str("max_price")) || null;
   const sortParam = str("sort");
+  // ?offers=1: only products tagged "Offer" in WooCommerce (see lib/offers.ts)
+  const offersOnly = str("offers") !== undefined;
 
   // 1. Attributes & categories
   const [attributes, wooCategories, dynamicCategoryTree] = await Promise.all([
@@ -86,6 +89,12 @@ export default async function ProductsPage({
     const categoryIds = await resolveSlugsToIds(slugsToLookup);
     // WordPress couldn't be reached for its categories: show no products rather than all of them.
     if (categoryIds.length > 0) wcQuery += `&category=${categoryIds.join(",")}`;
+    else categoryMissing = true;
+  }
+  if (offersOnly) {
+    // No offer tag yet (or WordPress unreachable): show no products rather than all of them.
+    const tagId = await offerTagId().catch(() => null);
+    if (tagId) wcQuery += `&tag=${tagId}`;
     else categoryMissing = true;
   }
   if (searchParam) wcQuery += `&search=${encodeURIComponent(searchParam)}`;
@@ -196,13 +205,19 @@ export default async function ProductsPage({
 
         <PageHero
           crumbs={
-            activeCategoryName
-              ? [{ label: "Products", href: "/products" }, { label: activeCategoryName }]
+            activeCategoryName || offersOnly
+              ? [{ label: "Products", href: "/products" }, { label: activeCategoryName ?? "Offers" }]
               : [{ label: "Products" }]
           }
-          title={searchParam ? `Results for “${searchParam}”` : activeCategoryName ?? "Every machine we sell,"}
-          accent={searchParam || activeCategoryName ? undefined : "in one place."}
-          intro="Weighing, billing, printing, counting, sealing, labelling and filling equipment from 50+ brands."
+          title={
+            searchParam ? `Results for “${searchParam}”` : activeCategoryName ?? (offersOnly ? "Offers on" : "Every machine we sell,")
+          }
+          accent={searchParam || activeCategoryName ? undefined : offersOnly ? "selected machines." : "in one place."}
+          intro={
+            offersOnly
+              ? "Machines at offer prices right now, from weighing scales to billing and packing machines."
+              : "Weighing, billing, printing, counting, sealing, labelling and filling equipment from 50+ brands."
+          }
         />
 
         <div className="container mx-auto py-10 lg:py-14">
