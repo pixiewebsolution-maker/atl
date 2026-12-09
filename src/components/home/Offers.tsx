@@ -64,7 +64,10 @@ export default async function Offers() {
   return (
     <section className="bg-muted py-14 lg:py-16 overflow-hidden">
       <div className="container mx-auto mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.05] text-secondary">Offers</h2>
+        <div>
+          <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.05] text-secondary">Offers</h2>
+          <p className="mt-2 text-muted-foreground">Special prices on selected machines.</p>
+        </div>
         {/* Tagged offers have their own page; the stand-in discounts don't, so they link to all products */}
         <Link
           href={tagged ? "/offers" : "/products"}
