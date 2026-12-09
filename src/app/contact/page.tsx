@@ -5,14 +5,11 @@ import { ArrowUpRight, CheckCircle2, Send } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/layout/PageHero";
-import { PHONE_DISPLAY, PHONE_NUMBER, whatsappLink } from "@/lib/contact";
+import { ADDRESS, MAP_EMBED, MAPS_URL, PHONE_DISPLAY, PHONE_NUMBER, whatsappLink } from "@/lib/contact";
 
 const departments = ["Sales enquiry", "Customer support", "Technical support", "Service request", "Accounts / billing"];
 
 const EMAIL = "accuratetradelinks@gmail.com";
-const ADDRESS = "TC 26/640(3), Future Centre, Oottukuzhy Road, Thiruvananthapuram 695001";
-const MAP_EMBED = "https://www.google.com/maps?q=Accurate+Trade+Links+Oottukuzhy+Thiruvananthapuram&output=embed";
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Accurate+Trade+Links+Oottukuzhy+Trivandrum";
 
 const field =
   "w-full rounded-xl border border-secondary/15 bg-white px-4 py-3.5 text-[15px] text-secondary outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-secondary focus:ring-4 focus:ring-secondary/5";

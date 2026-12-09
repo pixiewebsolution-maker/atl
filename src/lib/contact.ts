@@ -7,3 +7,18 @@ export function whatsappLink(message?: string) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+// Corporate office (also the main showroom).
+export const ADDRESS = "TC 26/640(3), Future Centre, Oottukuzhy Road, Thiruvananthapuram 695001";
+export const MAP_EMBED = "https://www.google.com/maps?q=Accurate+Trade+Links+Oottukuzhy+Thiruvananthapuram&output=embed";
+export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Accurate+Trade+Links+Oottukuzhy+Trivandrum";
+
+// Showrooms, from the 2027 calendar. `tel` is the number in international format.
+export const SHOWROOMS: { town: string; phone: string; tel: string }[] = [
+  { town: "Thiruvananthapuram", phone: "97475 41006", tel: "+919747541006" },
+  { town: "Attingal", phone: "99474 99600", tel: "+919947499600" },
+  { town: "Nedumangadu", phone: "98477 41007", tel: "+919847741007" },
+  { town: "Chalai", phone: "97475 41007", tel: "+919747541007" },
+  { town: "Neyyattinkara", phone: "98471 80929", tel: "+919847180929" },
+  { town: "Paripalli, Kollam", phone: "94951 44855", tel: "+919495144855" },
+];
