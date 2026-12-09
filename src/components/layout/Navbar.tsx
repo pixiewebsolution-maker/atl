@@ -195,11 +195,14 @@ export default function Navbar() {
                   : "h-[88px] border border-transparent px-0"
               }`}
             >
-              {/* The company name above the logo, centred over it. The logo stays big enough to read its
-                  "Since 2000", also after the bar shrinks on scroll. */}
-              <Link href="/" className="flex flex-shrink-0 flex-col items-center gap-1">
+              {/* The company name above the logo. It's centred on the logo's lettering (ATL and "Since 2000"),
+                  which sits at 44% of the logo's width because the red shape slants right; centring on the
+                  whole logo made the name look shifted right. The top padding makes room for the name, so the
+                  two stay centred in the bar together. The logo stays big enough to read its "Since 2000",
+                  also after the bar shrinks on scroll. */}
+              <Link href="/" className="relative block flex-shrink-0 pt-[18px] sm:pt-[19px]">
                 <span
-                  className={`whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-500 ${
+                  className={`absolute left-[44%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-500 ${
                     dark ? "text-white" : "text-secondary"
                   }`}
                 >
@@ -208,7 +211,7 @@ export default function Navbar() {
                 <img
                   src="/images/logo.png"
                   alt=""
-                  className={`w-auto object-contain transition-all duration-500 ${floating ? "h-14" : "h-14 lg:h-[60px]"}`}
+                  className={`block w-auto object-contain transition-all duration-500 ${floating ? "h-14" : "h-14 lg:h-[60px]"}`}
                 />
               </Link>
 
