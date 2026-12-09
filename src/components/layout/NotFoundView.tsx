@@ -22,7 +22,7 @@ export default function NotFoundView({
           aria-hidden
           className="absolute inset-0 -z-10 [background-image:radial-gradient(rgb(31_41_55/0.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_45%,#000,transparent)]"
         />
-        <div className="container mx-auto flex min-h-[75vh] flex-col items-center justify-center pb-20 pt-[150px] text-center">
+        <div className="container mx-auto flex min-h-[75vh] flex-col items-center justify-center pb-20 pt-[166px] text-center">
           <p className="font-display text-[clamp(5rem,16vw,11rem)] leading-none text-primary/15">404</p>
           <h1 className="-mt-4 font-display text-[clamp(2.2rem,5vw,3.75rem)] leading-[1.05]">{title}</h1>
           <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground">{text}</p>

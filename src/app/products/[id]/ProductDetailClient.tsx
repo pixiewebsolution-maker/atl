@@ -237,7 +237,7 @@ export default function ProductDetailClient({
   const focusRing = "outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2";
 
   return (
-    <div className="pt-28 pb-24 selection:bg-primary/15">
+    <div className="pt-32 lg:pt-36 pb-24 selection:bg-primary/15">
       <div className="container mx-auto px-4 md:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6 md:mb-8">

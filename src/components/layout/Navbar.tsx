@@ -191,17 +191,26 @@ export default function Navbar() {
             <div
               className={`relative flex items-center justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 floating
-                  ? "h-16 rounded-2xl border border-secondary/10 bg-white/80 px-3 shadow-[0_12px_40px_-12px_rgba(18,26,43,0.25)] backdrop-blur-xl backdrop-saturate-150 sm:px-4"
-                  : "h-[72px] border border-transparent px-0"
+                  ? "h-20 rounded-2xl border border-secondary/10 bg-white/80 px-3 shadow-[0_12px_40px_-12px_rgba(18,26,43,0.25)] backdrop-blur-xl backdrop-saturate-150 sm:px-4"
+                  : "h-[88px] border border-transparent px-0"
               }`}
             >
-              {/* The logo carries the company name, so it's shown large: nearly the bar's full height */}
-              <Link href="/" aria-label="Accurate Trade Links home" className="flex-shrink-0">
+              {/* Logo (big enough to read its "Since 2000", also after the bar shrinks on scroll) with the
+                  company name beside it, on two lines on phones */}
+              <Link href="/" className="flex flex-shrink-0 items-center gap-3">
                 <img
                   src="/images/logo.png"
-                  alt="Accurate Trade Links"
-                  className={`w-auto object-contain transition-all duration-500 ${floating ? "h-12" : "h-16 lg:h-[68px]"}`}
+                  alt=""
+                  className={`w-auto object-contain transition-all duration-500 ${floating ? "h-14" : "h-14 lg:h-16"}`}
                 />
+                <span
+                  className={`font-heading text-base sm:text-lg font-semibold leading-[1.1] tracking-[-0.02em] transition-colors duration-500 ${
+                    dark ? "text-white" : "text-secondary"
+                  }`}
+                >
+                  Accurate <br className="sm:hidden" />
+                  Trade Links
+                </span>
               </Link>
 
               {/* Desktop links, with a pill that slides to whichever link you point at */}
@@ -435,7 +444,7 @@ export default function Navbar() {
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-dot-grid [mask-image:radial-gradient(ellipse_70%_50%_at_80%_10%,#000,transparent)]" />
             <div aria-hidden className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-primary/25 blur-[110px]" />
 
-            <div className="container relative mx-auto flex min-h-full flex-col pb-8 pt-[96px] lg:pt-[132px]">
+            <div className="container relative mx-auto flex min-h-full flex-col pb-8 pt-[112px] lg:pt-[148px]">
               <nav aria-label="Mobile">
                 <ul>
                   {LINKS.map((l, i) => (

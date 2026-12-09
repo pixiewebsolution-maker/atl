@@ -39,7 +39,7 @@ export default function PageHero({
         <div className="absolute -left-40 top-1/4 h-[420px] w-[420px] rounded-full bg-primary/25 blur-[140px]" />
       </div>
 
-      <div className="container mx-auto pt-[124px] lg:pt-[164px] pb-14 lg:pb-20">
+      <div className="container mx-auto pt-[140px] lg:pt-[180px] pb-14 lg:pb-20">
         <nav aria-label="Breadcrumb" className="animate-blur-in mb-7">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-white/45">
             <li>

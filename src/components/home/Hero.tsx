@@ -38,7 +38,7 @@ export default async function Hero() {
     <section className="relative isolate overflow-hidden bg-[#080c15] text-white">
       <HeroBackground />
 
-      <div className="container mx-auto pt-[136px] lg:pt-[176px] text-center">
+      <div className="container mx-auto pt-[152px] lg:pt-[192px] text-center">
         <div className="mx-auto max-w-[66rem]">
           <h1 className="font-display text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.04]">
             <BlurText text="Weighing Scales, Billing, Counting & Packing Machines for every" delay={0.1} />

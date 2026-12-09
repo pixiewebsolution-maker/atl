@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowUp, MessageCircle, Phone } from "lucide-react";
-import { PHONE_NUMBER, PHONE_DISPLAY, whatsappLink } from "@/lib/contact";
+import { ADDRESS, MAPS_URL, PHONE_NUMBER, PHONE_DISPLAY, whatsappLink } from "@/lib/contact";
 import Magnetic from "@/components/motion/Magnetic";
 import RollLink from "@/components/motion/RollLink";
 import WordmarkHover from "@/components/motion/WordmarkHover";
 import FooterCategories from "./FooterCategories";
 
 const EMAIL = "accuratetradelinks@gmail.com";
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Accurate+Trade+Links+Oottukuzhy+Trivandrum";
 
 const columns: { title: string; span: string; links: [string, string][] }[] = [
   {
@@ -96,8 +95,9 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
         {/* Contact details and links */}
         <div className={`grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-x-6 gap-y-12 py-16 ${cta ? "" : "lg:pt-24"}`}>
           <div className="col-span-2 md:col-span-4 lg:col-span-5">
-            <Link href="/" aria-label="Accurate Trade Links home" className="inline-block">
-              <img src="/images/logo.png" alt="Accurate Trade Links" className="h-24 w-auto" />
+            <Link href="/" className="inline-flex items-center gap-4">
+              <img src="/images/logo.png" alt="" className="h-20 w-auto" />
+              <span className="font-heading text-2xl font-semibold tracking-[-0.02em] text-white">Accurate Trade Links</span>
             </Link>
             <dl className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-6 text-[15px]">
               <div>
@@ -115,9 +115,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
               <div className="sm:col-span-2">
                 <dt className="text-sm text-white/40">Visit</dt>
                 <dd className="mt-1.5">
-                  <address className="not-italic leading-relaxed">
-                    TC 26/640(3), Future Centre, Oottukuzhy Road, Thiruvananthapuram 695001
-                  </address>
+                  <address className="not-italic leading-relaxed">{ADDRESS}</address>
                   <a
                     href={MAPS_URL}
                     target="_blank"

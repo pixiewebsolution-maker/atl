@@ -209,7 +209,7 @@ export default async function ProductsPage({
           <div className="flex flex-col gap-8 lg:flex-row">
             {/* Desktop filters: pinned under the navbar, scrolling on their own */}
             <aside className="hidden w-72 flex-shrink-0 lg:block">
-              <div className="sticky top-[88px]">
+              <div className="sticky top-[104px]">
                 <FilterSidebar
                   categoryTree={dynamicCategoryTree}
                   attributes={attributes}
@@ -221,7 +221,7 @@ export default async function ProductsPage({
 
             <div className="min-w-0 flex-1">
               {/* Toolbar: search, filters (phones), sort and the result count. Pinned from tablet up. */}
-              <div className="relative z-30 mb-5 sm:sticky sm:top-[88px]">
+              <div className="relative z-30 mb-5 sm:sticky sm:top-[104px]">
                 <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-secondary/10 bg-white/85 p-2 shadow-[0_10px_30px_-18px_rgba(18,26,43,0.3)] backdrop-blur-xl">
                   <div className="w-full sm:w-auto sm:flex-1">
                     <SearchFilter />
