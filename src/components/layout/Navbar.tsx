@@ -195,14 +195,14 @@ export default function Navbar() {
                   : "h-[88px] border border-transparent px-0"
               }`}
             >
-              {/* The company name above the logo, centred at 47% of the logo's width: between the logo's
-                  lettering (ATL and "Since 2000", at 44% because the red shape slants right) and the shape's
-                  middle (50%), which is where it looks centred. The top padding makes room for the name, so
-                  the two stay centred in the bar together. The logo stays big enough to read its
-                  "Since 2000", also after the bar shrinks on scroll. */}
+              {/* The company name above the logo, centred at 55% of the logo's width. The red shape slants
+                  right, so its top edge (right under the name) sits right of the logo's middle; placed there,
+                  the name looks centred on the shape (set by eye with the client). The top padding makes room
+                  for the name, so the two stay centred in the bar together. The logo stays big enough to
+                  read its "Since 2000", also after the bar shrinks on scroll. */}
               <Link href="/" className="relative block flex-shrink-0 pt-[18px] sm:pt-[19px]">
                 <span
-                  className={`absolute left-[47%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-500 ${
+                  className={`absolute left-[55%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-500 ${
                     dark ? "text-white" : "text-secondary"
                   }`}
                 >
