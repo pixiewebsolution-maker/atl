@@ -41,7 +41,7 @@ export default async function SearchPage({
     <main className="min-h-screen bg-zinc-50">
       <Navbar />
       
-      <div className="container mx-auto px-4 md:px-8 pt-24 pb-12">
+      <div className="container mx-auto px-4 md:px-8 pt-32 lg:pt-44 pb-12">
         <div className="mb-8">
           <Link href="/engineer/dashboard" className="text-sm text-blue-600 hover:underline mb-4 inline-block">
             &larr; Back to Dashboard

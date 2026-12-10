@@ -35,7 +35,7 @@ export default async function FolderPage({ params }: { params: Promise<{ slug?: 
     <main className="min-h-screen bg-zinc-50">
       <Navbar />
       
-      <div className="container mx-auto px-4 md:px-8 pt-24 pb-12">
+      <div className="container mx-auto px-4 md:px-8 pt-32 lg:pt-44 pb-12">
         <div className="mb-8">
           <ExplorerBreadcrumbs breadcrumbs={breadcrumbs} />
           

@@ -6,7 +6,7 @@ export default function SalesLoading() {
     <main className="min-h-screen bg-zinc-50">
       <Navbar />
       
-      <div className="bg-zinc-900 pt-24 pb-12">
+      <div className="bg-zinc-900 pt-32 lg:pt-44 pb-12">
         <div className="container mx-auto px-4 md:px-8">
           <div className="flex items-center gap-2 text-sm text-zinc-400 mb-4">
             <span className="w-20 h-4 bg-zinc-800 rounded animate-pulse" />

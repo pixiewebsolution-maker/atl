@@ -71,7 +71,7 @@ export default async function TrainingDetailPage({ params }: Props) {
       <Navbar />
       
       {/* Header Context */}
-      <div className="bg-zinc-900 text-white pt-24 pb-12">
+      <div className="bg-zinc-900 text-white pt-32 lg:pt-44 pb-12">
         <div className="container mx-auto px-4 md:px-8">
           <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400 mb-6">
             <Link href="/engineer/dashboard" className="hover:text-white transition-colors">Dashboard</Link>

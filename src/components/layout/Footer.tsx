@@ -28,7 +28,7 @@ const columns: { title: string; span: string; links: [string, string][] }[] = [
       ["About us", "/about"],
       ["Industries", "/industries"],
       ["Brands", "/brands"],
-      ["Blog", "/blog"],
+      ["Branches", "/branches"],
       ["Support", "/support"],
       ["Contact", "/contact"],
     ],

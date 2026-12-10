@@ -60,7 +60,7 @@ const LINKS: { label: string; href: string; mega?: boolean }[] = [
   { label: "Brands", href: "/brands" },
   { label: "Services", href: "/services" },
   { label: "Support", href: "/support" },
-  { label: "Blog", href: "/blog" },
+  { label: "Branches", href: "/branches" },
 ];
 
 // Search shortcuts; one is hidden if its category (`slug`) isn't in WordPress.
@@ -73,7 +73,7 @@ const POPULAR = [
 ];
 
 // Pages that open with a dark hero: the nav stays transparent over it until you scroll.
-const HERO_PAGES: string[] = ["/", "/about", "/services", "/industries", "/brands", "/support", "/contact", "/blog", "/products"];
+const HERO_PAGES: string[] = ["/", "/about", "/services", "/industries", "/brands", "/support", "/contact", "/blog", "/branches", "/products"];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
