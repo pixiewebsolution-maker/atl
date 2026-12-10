@@ -1,60 +1,86 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { Headphones, MessageCircle, Phone } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHero, { HeroActions } from "@/components/layout/PageHero";
 import Reveal from "@/components/motion/Reveal";
-import { PHONE_DISPLAY, PHONE_NUMBER, whatsappLink } from "@/lib/contact";
+import BranchGallery from "@/components/branches/BranchGallery";
+import { CALIBRATION_DESK, CUSTOMER_CARE, SERVICE_DESK, whatsappTo } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Services | Accurate Trade Links",
   description:
-    "Installation, calibration, annual maintenance contracts, repairs, onsite support and training for weighing, billing and packaging equipment across Kerala.",
+    "Installation, onsite support, calibration and government stamping, annual maintenance contracts, repairs and training for weighing, billing and packaging equipment across Kerala.",
 };
 
-const services = [
+type Desk = { phone: string; tel: string };
+
+const services: {
+  title: string;
+  cta: string;
+  desc: string;
+  photos: string[];
+  aspect: string;
+  alt: string;
+  features: string[];
+  desk: Desk;
+}[] = [
   {
-    title: "Installation",
-    cta: "Book an installation",
-    desc: "Professional on-site installation by certified engineers ensuring your equipment is set up correctly and calibrated from day one.",
-    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=900",
-    features: ["Same-day installation available", "Certified engineers", "Post-installation testing", "User orientation"],
+    title: "Installation & onsite support",
+    cta: "Book a visit",
+    desc: "Our engineers set up your scales, billing and packing machines at your shop or factory, test them, show your staff how to use them, and come back whenever you need help.",
+    photos: ["/images/services/installation.webp"],
+    aspect: "aspect-[3/2]",
+    alt: "An Accurate Trade Links engineer installing a weighing scale in a supermarket",
+    features: ["Installation and setup", "Testing before handover", "User orientation", "Field engineers across Kerala"],
+    desk: SERVICE_DESK,
   },
   {
-    title: "Calibration",
+    title: "Calibration & stamping",
     cta: "Book a calibration",
-    desc: "NABL-traceable calibration services for all weighing instruments to ensure legal compliance and measurement accuracy.",
-    image: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&w=900",
-    features: ["Government certified", "Calibration certificates", "Legal-for-trade compliance", "On-site and lab calibration"],
+    desc: "Calibration and government stamping of weighing scales, at your premises or in our legal metrology lab. As the first Government Authorised Testing Centre in Kerala, we stamp scales directly.",
+    photos: ["/images/services/calibration-stamping.webp", "/images/services/calibration-lab.webp"],
+    aspect: "aspect-video",
+    alt: "An Accurate Trade Links engineer calibrating a weighing scale with standard weights",
+    features: ["Government stamping (GATC)", "Calibration certificates", "Certified standard weights", "On-site and lab calibration"],
+    desk: CALIBRATION_DESK,
   },
   {
     title: "Annual maintenance (AMC)",
     cta: "Ask about an AMC",
-    desc: "Comprehensive Annual Maintenance Contracts with scheduled preventive maintenance, priority support, and cost-effective repairs.",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=900",
-    features: ["Scheduled PM visits", "Priority response time", "Spare parts coverage", "24/7 helpline"],
+    desc: "One yearly contract that keeps your platform, retail, bench, packing and floor scales serviced and calibrated, so they don't stop when you need them.",
+    photos: ["/images/services/amc.webp"],
+    aspect: "aspect-[3/2]",
+    alt: "An Accurate Trade Links engineer servicing the indicator of a platform scale",
+    features: ["Scheduled maintenance visits", "Regular calibration", "Priority support", "Less downtime"],
+    desk: SERVICE_DESK,
   },
   {
     title: "Repairs",
     cta: "Book a repair",
-    desc: "Fast and reliable repair services for all brands and models. Most repairs completed within 24-48 hours.",
-    image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=900",
-    features: ["All brands serviced", "Genuine spare parts", "48-hr turnaround", "90-day repair warranty"],
-  },
-  {
-    title: "Onsite support",
-    cta: "Request onsite support",
-    desc: "Rapid onsite technical support dispatched to your location. Our Kerala-wide engineer network ensures fast response times.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=900",
-    features: ["4-hour response SLA", "Field engineers across Kerala", "Emergency breakdown support", "Weekend availability"],
+    desc: "Repairs for weighing scales, billing machines and currency counting machines of all brands, at our service centre or on site.",
+    photos: ["/images/services/repairs.webp"],
+    aspect: "aspect-[3/2]",
+    alt: "An Accurate Trade Links technician repairing a billing machine and a currency counter",
+    features: ["Weighing scale repair", "Billing machine repair", "Currency counter repair", "All brands serviced"],
+    desk: SERVICE_DESK,
   },
   {
     title: "Training & consultation",
     cta: "Arrange training",
-    desc: "Product training sessions and technical consultations to help your team get maximum value from your equipment investment.",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=900",
-    features: ["Operator training", "Admin system training", "Group sessions", "Video training library"],
+    desc: "Hands-on training for your team and advice on calibration, legal metrology and keeping your equipment in good shape.",
+    photos: ["/images/services/training.webp"],
+    aspect: "aspect-video",
+    alt: "An Accurate Trade Links engineer giving a training session on weighing scale calibration",
+    features: ["Hands-on technical training", "Legal metrology and standards", "Maintenance and troubleshooting", "Practical field demonstration"],
+    desk: SERVICE_DESK,
   },
+];
+
+const desks: { label: string; note: string; desk: Desk; whatsapp: boolean }[] = [
+  { label: "Service desk", note: "Installation, AMC, repairs, onsite support, training", desk: SERVICE_DESK, whatsapp: true },
+  { label: "Book a calibration", note: "Calibration and stamping", desk: CALIBRATION_DESK, whatsapp: true },
+  { label: "Customer care", note: "Questions about an order or a visit", desk: CUSTOMER_CARE, whatsapp: false },
 ];
 
 const promises = [
@@ -72,15 +98,46 @@ export default function ServicesPage() {
         crumbs={[{ label: "Services" }]}
         title="Installed, calibrated and"
         accent="kept running."
-        intro="End-to-end service from installation and calibration to annual maintenance and emergency repairs, by our own engineers across Kerala."
-        image="https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1800"
+        intro="From installation and calibration to annual maintenance and repairs, by our own engineers across Kerala."
       >
         <HeroActions
-          whatsapp={whatsappLink("Hello ATL, I would like to book a service visit for:")}
-          phoneHref={`tel:${PHONE_NUMBER}`}
-          phoneLabel={PHONE_DISPLAY}
+          whatsapp={whatsappTo(SERVICE_DESK.tel, "Hello ATL, I would like to book a service visit for:")}
+          phoneHref={`tel:${SERVICE_DESK.tel}`}
+          phoneLabel={`+91 ${SERVICE_DESK.phone}`}
         />
       </PageHero>
+
+      {/* Who to call */}
+      <section aria-label="Service numbers" className="border-b border-border bg-muted py-8">
+        <ul className="container mx-auto grid gap-4 md:grid-cols-3">
+          {desks.map((d) => (
+            <li key={d.label} className="flex items-start gap-4 rounded-2xl border border-secondary/10 bg-white p-5">
+              <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                {d.whatsapp ? <Phone className="h-4 w-4" /> : <Headphones className="h-4 w-4" />}
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold text-secondary">{d.label}</span>
+                <span className="block text-sm text-muted-foreground">{d.note}</span>
+                <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] font-semibold">
+                  <a href={`tel:${d.desk.tel}`} className="tabular-nums text-secondary transition-colors hover:text-primary">
+                    +91 {d.desk.phone}
+                  </a>
+                  {d.whatsapp && (
+                    <a
+                      href={whatsappTo(d.desk.tel)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#1a8f47] transition-colors hover:text-[#1faa53]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                    </a>
+                  )}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Service list */}
       <section className="py-20 lg:py-28">
@@ -90,39 +147,44 @@ export default function ServicesPage() {
               <Reveal
                 as="li"
                 key={s.title}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 border-t border-secondary/15 py-10 lg:py-14"
+                className="grid grid-cols-1 items-center gap-8 border-t border-secondary/15 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16"
               >
-                <div className="lg:col-span-5">
+                <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2" : ""}`}>
                   <span className="text-sm font-semibold tabular-nums text-primary">0{i + 1}</span>
                   <h2 className="mt-3 font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.05] text-secondary">{s.title}</h2>
-                  <p className="mt-4 max-w-md text-muted-foreground leading-relaxed">{s.desc}</p>
-                  <a
-                    href={whatsappLink(`Hello ATL, I would like to enquire about ${s.title.toLowerCase()}.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/link mt-6 inline-flex items-center gap-1.5 font-semibold text-secondary transition-colors hover:text-primary"
-                  >
-                    {s.cta}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                  </a>
-                </div>
-                <ul className="lg:col-span-3 self-center space-y-3 text-[15px] text-secondary">
-                  {s.features.map((f) => (
-                    <li key={f} className="flex items-start gap-3">
-                      <span aria-hidden className="mt-[0.6em] h-px w-4 flex-shrink-0 bg-primary" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="lg:col-span-4">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-secondary">
-                    <img
-                      src={s.image}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
+                  <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{s.desc}</p>
+                  <ul className="mt-6 grid gap-2.5 text-[15px] text-secondary sm:grid-cols-2">
+                    {s.features.map((f) => (
+                      <li key={f} className="flex items-start gap-3">
+                        <span aria-hidden className="mt-[0.6em] h-px w-4 flex-shrink-0 bg-primary" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-8 text-sm text-muted-foreground">
+                    {s.cta}: call or WhatsApp <span className="font-semibold tabular-nums text-secondary">+91 {s.desk.phone}</span>
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    <a
+                      href={whatsappTo(s.desk.tel, `Hello ATL, I would like to enquire about ${s.title.toLowerCase()}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#1faa53] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#22bd5c]"
+                    >
+                      <MessageCircle className="h-4 w-4" /> WhatsApp
+                    </a>
+                    <a
+                      href={`tel:${s.desk.tel}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-secondary/15 px-5 py-3 font-semibold text-secondary transition-colors hover:border-secondary hover:bg-secondary hover:text-white"
+                    >
+                      <Phone className="h-4 w-4" /> Call
+                    </a>
                   </div>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <BranchGallery photos={s.photos} town="" alt={s.alt} aspect={s.aspect} />
                 </div>
               </Reveal>
             ))}

@@ -17,13 +17,14 @@ const field =
 export default function ContactPage() {
   const [dept, setDept] = useState(departments[0]);
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", shop: "", message: "" });
 
   // The site has no mail backend, so the message is handed to WhatsApp, already written out.
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const lines = [`Hello ATL, ${dept.toLowerCase()} from ${form.name}.`, `Phone: ${form.phone}`];
     if (form.email) lines.push(`Email: ${form.email}`);
+    if (form.shop.trim()) lines.push(`Shop / address: ${form.shop.trim()}`);
     const text = [...lines, "", form.message].join("\n");
     window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
     setSent(true);
@@ -84,6 +85,17 @@ export default function ContactPage() {
                     <input type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={`mt-2 ${field}`} />
                   </label>
                   <label className="block">
+                    <span className="text-sm font-medium text-secondary">Shop details / address</span>
+                    <textarea
+                      rows={3}
+                      autoComplete="street-address"
+                      value={form.shop}
+                      onChange={(e) => setForm({ ...form, shop: e.target.value })}
+                      placeholder="Shop or company name, and where it is"
+                      className={`mt-2 resize-none ${field}`}
+                    />
+                  </label>
+                  <label className="block">
                     <span className="text-sm font-medium text-secondary">Message</span>
                     <textarea
                       required
@@ -118,7 +130,7 @@ export default function ContactPage() {
                     type="button"
                     onClick={() => {
                       setSent(false);
-                      setForm({ name: "", phone: "", email: "", message: "" });
+                      setForm({ name: "", phone: "", email: "", shop: "", message: "" });
                     }}
                     className="mt-8 rounded-full border border-secondary/15 bg-white px-5 py-3 text-sm font-semibold text-secondary transition-colors hover:border-secondary/40"
                   >

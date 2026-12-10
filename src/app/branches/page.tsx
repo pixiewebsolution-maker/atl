@@ -5,12 +5,12 @@ import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import BranchGallery from "@/components/branches/BranchGallery";
-import { ADDRESS, BRANCHES, MAPS_URL, PHONE_DISPLAY, PHONE_NUMBER, SHOWROOMS } from "@/lib/contact";
+import { BRANCHES, PHONE_DISPLAY, PHONE_NUMBER, SHOWROOMS } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Branches | Accurate Trade Links",
   description:
-    "Visit an Accurate Trade Links showroom in Thiruvananthapuram, Attingal, Neyyattinkara, Parippally or Kollam for weighing scales, billing and packing machines.",
+    "Visit an Accurate Trade Links showroom in Thiruvananthapuram, Chalai, Attingal, Neyyattinkara, Parippally or Kollam for weighing scales, billing and packing machines.",
 };
 
 const embed = (lat: number, lng: number) => `https://www.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
@@ -51,11 +51,14 @@ export default function BranchesPage() {
             <Reveal key={b.slug}>
               <article id={b.slug} aria-labelledby={`${b.slug}-name`} className="scroll-mt-28 grid gap-8 lg:grid-cols-12 lg:gap-12">
                 <div className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
-                  <BranchGallery photos={b.photos} town={b.town} />
+                  <BranchGallery photos={b.photos} town={b.town} focus={b.focus} />
                 </div>
 
                 <div className="flex flex-col lg:col-span-5">
-                  <span className="font-display text-sm tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm tabular-nums text-primary">
+                    {String(i + 1).padStart(2, "0")}
+                    {b.label && <span className="ml-3 rounded-full bg-primary/10 px-2.5 py-1 font-sans text-xs font-semibold">{b.label}</span>}
+                  </span>
                   <h2 id={`${b.slug}-name`} className="mt-2 font-display text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.05] text-secondary">
                     {b.town}
                   </h2>
@@ -95,27 +98,19 @@ export default function BranchesPage() {
 
       <section className="border-t border-border bg-muted py-14 lg:py-16">
         <div className="container mx-auto grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-secondary/10 bg-white p-7">
-            <h2 className="text-sm text-muted-foreground">Corporate office</h2>
-            <address className="mt-2 not-italic text-lg font-semibold leading-snug tracking-[-0.02em] text-secondary">
-              Accurate Trade Links
-              <span className="mt-1 block text-base font-normal leading-relaxed text-muted-foreground">{ADDRESS}</span>
-            </address>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-              <a href={`tel:${PHONE_NUMBER}`} className="tabular-nums text-secondary transition-colors hover:text-primary">
-                {PHONE_DISPLAY}
-              </a>
-              <a
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-secondary transition-colors hover:text-primary"
-              >
-                Get directions
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </div>
+          <a
+            href={`tel:${PHONE_NUMBER}`}
+            className="group flex items-center justify-between gap-4 rounded-2xl border border-secondary/10 bg-white p-7 transition-colors hover:border-secondary/25"
+          >
+            <span>
+              <span className="block text-sm text-muted-foreground">Not sure which branch?</span>
+              <span className="mt-2 block text-lg font-semibold tracking-[-0.02em] text-secondary">Call our main line</span>
+              <span className="mt-1 block tabular-nums text-muted-foreground transition-colors group-hover:text-primary">{PHONE_DISPLAY}</span>
+            </span>
+            <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-muted text-secondary transition-colors group-hover:bg-primary group-hover:text-white">
+              <Phone className="h-4 w-4" />
+            </span>
+          </a>
 
           {OTHER_SHOWROOMS.map((s) => (
             <a

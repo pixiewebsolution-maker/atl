@@ -151,7 +151,7 @@ export default function AboutPage() {
                   <BadgeCheck className="h-6 w-6" />
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-secondary">The first GATC in Kerala</h3>
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-secondary">The first GATC in Kerala (Interweighing Pvt Ltd)</h3>
                   <p className="mt-1.5 text-muted-foreground leading-relaxed">
                     We are the first Government Authorised Testing Centre (Government of India) in Kerala, with the authority to
                     stamp weighing scales directly.

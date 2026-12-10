@@ -2,21 +2,36 @@
 
 import { useState } from "react";
 
-// One large photo of the branch with small ones under it; tapping a small one shows it large.
-export default function BranchGallery({ photos, town }: { photos: string[]; town: string }) {
+// One large photo with small ones under it; tapping a small one shows it large.
+// Used for branch photos and service photos.
+export default function BranchGallery({
+  photos,
+  town,
+  focus,
+  alt,
+  aspect = "aspect-[4/3]",
+}: {
+  photos: string[];
+  town: string;
+  focus?: string;
+  /** Overrides the default "showroom in {town}" description. */
+  alt?: string;
+  aspect?: string;
+}) {
   const [active, setActive] = useState(0);
 
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-secondary">
+      <div className={`relative ${aspect} overflow-hidden rounded-2xl bg-secondary`}>
         {photos.map((src, i) => (
           <img
             key={src}
             src={src}
-            alt={i === active ? `Accurate Trade Links showroom in ${town}` : ""}
+            alt={i === active ? (alt ?? `Accurate Trade Links showroom in ${town}`) : ""}
             aria-hidden={i !== active}
             loading="lazy"
             decoding="async"
+            style={focus ? { objectPosition: focus } : undefined}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
               i === active ? "opacity-100" : "opacity-0"
             }`}

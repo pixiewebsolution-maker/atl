@@ -10,8 +10,18 @@ export function whatsappLink(message?: string) {
 
 // Corporate office (also the main showroom).
 export const ADDRESS = "TC-26-640-27, Future Center, Oottukuzhy Road, Thiruvananthapuram 695001";
-export const MAP_EMBED = "https://www.google.com/maps?q=Accurate+Trade+Links+Oottukuzhy+Thiruvananthapuram&output=embed";
-export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Accurate+Trade+Links+Oottukuzhy+Trivandrum";
+export const MAP_EMBED = "https://www.google.com/maps?q=8.4975271,76.9528884&z=17&output=embed";
+export const MAPS_URL = "https://maps.app.goo.gl/9WnmP16sQJVgT1vA7";
+
+// Service desk numbers (all take calls and WhatsApp). `tel` doubles as the WhatsApp number without "+".
+export const SERVICE_DESK = { phone: "98470 98300", tel: "+919847098300" };
+export const CALIBRATION_DESK = { phone: "95399 41007", tel: "+919539941007" };
+export const CUSTOMER_CARE = { phone: "97475 41006", tel: "+919747541006" };
+
+export function whatsappTo(tel: string, message?: string) {
+  const base = `https://wa.me/${tel.replace(/\D/g, "")}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
 
 // Showrooms (from the 2027 calendar; Kollam's number given separately). `tel` is in international format.
 export const SHOWROOMS: { town: string; phone: string; tel: string }[] = [
@@ -37,13 +47,30 @@ export type Branch = {
   lng: number;
   mapsUrl: string;
   photos: string[];
+  /** Shown above the town name. */
+  label?: string;
+  /** CSS object-position for the photos, when the subject isn't centred. */
+  focus?: string;
 };
 
 export const BRANCHES: Branch[] = [
   {
-    slug: "chalai",
+    slug: "thiruvananthapuram",
     town: "Thiruvananthapuram",
-    place: "Chalai",
+    label: "Main branch",
+    place: ADDRESS,
+    phone: "97475 41006",
+    tel: "+919747541006",
+    lat: 8.4975271,
+    lng: 76.9528884,
+    mapsUrl: MAPS_URL,
+    photos: ["/images/branches/trivandrum-1.webp"],
+    focus: "center 70%",
+  },
+  {
+    slug: "chalai",
+    town: "Chalai",
+    place: "Chalai, Thiruvananthapuram",
     phone: "97475 41007",
     tel: "+919747541007",
     lat: 8.482361793518066,
