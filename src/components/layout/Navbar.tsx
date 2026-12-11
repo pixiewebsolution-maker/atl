@@ -227,7 +227,7 @@ export default function Navbar() {
               className={`relative flex justify-between gap-3 sm:gap-4 transition-[height] duration-500 ${
                 // Floating, the bar lines up with the logo's red shape (same height, same top and bottom)
                 // rather than with the logo and the name above it together.
-                floating ? "h-20 items-end" : "h-[88px] items-center"
+                floating ? "h-16 sm:h-20 items-end" : "h-[72px] sm:h-[88px] items-center"
               }`}
             >
               {/* The company name above the logo, centred at 55% of the logo's width. The red shape slants
@@ -236,10 +236,10 @@ export default function Navbar() {
                   for the name, so the two stay centred in the bar together. The logo stays big enough to
                   read its "Since 2000", also after the bar shrinks on scroll. The name is wider than the logo,
                   so the right margin keeps it clear of the floating bar. */}
-              <Link href="/" className="relative mr-6 block flex-shrink-0 pt-[18px] sm:mr-8 sm:pt-[19px]">
+              <Link href="/" className="relative mr-4 block flex-shrink-0 pt-[14px] sm:mr-8 sm:pt-[19px]">
                 <span
                   ref={nameRef}
-                  className={`absolute left-[55%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-300 ${
+                  className={`absolute left-[55%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[11px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-300 ${
                     nameLight ? "text-white" : "text-secondary"
                   } ${
                     // A soft halo, not a backing, keeps it readable over busy photos while floating.
@@ -255,14 +255,14 @@ export default function Navbar() {
                 <img
                   src="/images/logo.png"
                   alt=""
-                  className={`block w-auto object-contain transition-all duration-500 ${floating ? "h-14" : "h-14 lg:h-[60px]"}`}
+                  className={`block w-auto object-contain transition-all duration-500 ${floating ? "h-11 sm:h-14" : "h-11 sm:h-14 lg:h-[60px]"}`}
                 />
               </Link>
 
               {/* Links and actions. Once the page scrolls they float in a frosted pill of their own,
                   shorter than the logo, which stays outside it with no background. */}
               <div
-                className={`flex h-14 items-center justify-end gap-4 rounded-2xl border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] xl:flex-1 ${
+                className={`flex h-11 items-center justify-end gap-4 rounded-xl border sm:h-14 sm:rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] xl:flex-1 ${
                   floating
                     ? "border-secondary/10 bg-white/40 pl-2 pr-2 shadow-[0_12px_40px_-12px_rgba(18,26,43,0.25)] backdrop-blur-md backdrop-saturate-150 backdrop-contrast-75 backdrop-brightness-125 sm:pl-3"
                     : "border-transparent px-0"
@@ -321,7 +321,7 @@ export default function Navbar() {
               </nav>
 
               {/* Actions */}
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-0.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
@@ -334,7 +334,7 @@ export default function Navbar() {
                 </button>
                 <Link
                   href="/engineer/login"
-                  className={`hidden rounded-full px-3 py-2 text-sm font-semibold transition-colors xl:block ${
+                  className={`block rounded-full px-2.5 py-2 text-sm font-semibold transition-colors sm:px-3 ${
                     dark ? "text-white hover:bg-white/10" : "text-secondary hover:bg-secondary/[0.06]"
                   }`}
                 >
