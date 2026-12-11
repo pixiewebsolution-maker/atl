@@ -23,19 +23,8 @@ export function whatsappTo(tel: string, message?: string) {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-// Showrooms (from the 2027 calendar; Kollam's number given separately). `tel` is in international format.
-export const SHOWROOMS: { town: string; phone: string; tel: string }[] = [
-  { town: "Thiruvananthapuram", phone: "97475 41006", tel: "+919747541006" },
-  { town: "Attingal", phone: "99474 99600", tel: "+919947499600" },
-  { town: "Nedumangadu", phone: "98477 41007", tel: "+919847741007" },
-  { town: "Chalai", phone: "97475 41007", tel: "+919747541007" },
-  { town: "Neyyattinkara", phone: "98471 80929", tel: "+919847180929" },
-  { town: "Paripalli", phone: "94951 44855", tel: "+919495144855" },
-  { town: "Kollam", phone: "98474 73201", tel: "+919847473201" },
-];
-
-// Branches page. Map links are the ones the client shared; `lat`/`lng` come from those pins.
-// Photos are in public/images/branches, the first one leads.
+// Showrooms, used on the Branches and About pages. Map links are the ones the client shared;
+// `lat`/`lng` come from those pins. Photos are in public/images/branches, the first one leads.
 export type Branch = {
   slug: string;
   town: string;
@@ -77,6 +66,18 @@ export const BRANCHES: Branch[] = [
     lng: 76.95115661621094,
     mapsUrl: "https://www.google.com/maps?q=8.482361793518066,76.95115661621094&z=17&hl=en",
     photos: ["/images/branches/chalai-1.webp"],
+  },
+  {
+    slug: "nedumangad",
+    town: "Nedumangad",
+    place: "Nedumangad",
+    phone: "98477 41007",
+    tel: "+919847741007",
+    lat: 8.6037903,
+    lng: 77.0037231,
+    mapsUrl: "https://maps.app.goo.gl/gx3TrHqkf5urhBN89",
+    photos: ["/images/branches/nedumangad-1.webp"],
+    focus: "center 40%",
   },
   {
     slug: "attingal",

@@ -5,18 +5,15 @@ import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import BranchGallery from "@/components/branches/BranchGallery";
-import { BRANCHES, PHONE_DISPLAY, PHONE_NUMBER, SHOWROOMS } from "@/lib/contact";
+import { BRANCHES, PHONE_DISPLAY, PHONE_NUMBER } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Branches | Accurate Trade Links",
   description:
-    "Visit an Accurate Trade Links showroom in Thiruvananthapuram, Chalai, Attingal, Neyyattinkara, Parippally or Kollam for weighing scales, billing and packing machines.",
+    "Visit an Accurate Trade Links showroom in Thiruvananthapuram, Chalai, Nedumangad, Attingal, Neyyattinkara, Parippally or Kollam for weighing scales, billing and packing machines.",
 };
 
 const embed = (lat: number, lng: number) => `https://www.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
-
-// Showrooms without their own section here yet (no photos or map pin shared).
-const OTHER_SHOWROOMS = SHOWROOMS.filter((s) => s.town === "Nedumangadu");
 
 export default function BranchesPage() {
   return (
@@ -97,10 +94,10 @@ export default function BranchesPage() {
       </section>
 
       <section className="border-t border-border bg-muted py-14 lg:py-16">
-        <div className="container mx-auto grid gap-4 md:grid-cols-2">
+        <div className="container mx-auto">
           <a
             href={`tel:${PHONE_NUMBER}`}
-            className="group flex items-center justify-between gap-4 rounded-2xl border border-secondary/10 bg-white p-7 transition-colors hover:border-secondary/25"
+            className="group flex max-w-xl items-center justify-between gap-4 rounded-2xl border border-secondary/10 bg-white p-7 transition-colors hover:border-secondary/25"
           >
             <span>
               <span className="block text-sm text-muted-foreground">Not sure which branch?</span>
@@ -111,25 +108,6 @@ export default function BranchesPage() {
               <Phone className="h-4 w-4" />
             </span>
           </a>
-
-          {OTHER_SHOWROOMS.map((s) => (
-            <a
-              key={s.town}
-              href={`tel:${s.tel}`}
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-secondary/10 bg-white p-7 transition-colors hover:border-secondary/25"
-            >
-              <span>
-                <span className="block text-sm text-muted-foreground">Also in</span>
-                <span className="mt-2 block text-lg font-semibold tracking-[-0.02em] text-secondary">{s.town}</span>
-                <span className="mt-1 block tabular-nums text-muted-foreground transition-colors group-hover:text-primary">
-                  +91 {s.phone}
-                </span>
-              </span>
-              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-muted text-secondary transition-colors group-hover:bg-primary group-hover:text-white">
-                <Phone className="h-4 w-4" />
-              </span>
-            </a>
-          ))}
         </div>
       </section>
 

@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import CountUp from "@/components/motion/CountUp";
-import { ADDRESS, MAP_EMBED, MAPS_URL, SHOWROOMS } from "@/lib/contact";
+import { ADDRESS, BRANCHES, MAP_EMBED, MAPS_URL } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "About us | Accurate Trade Links",
@@ -110,7 +110,7 @@ export default function AboutPage() {
             <dt className="mt-2 text-sm text-white/55">Models of machines</dt>
           </div>
           <div className="pl-4 sm:pl-6 border-l border-white/10">
-            <dd className="font-display text-[2rem] sm:text-4xl lg:text-5xl">{SHOWROOMS.length}</dd>
+            <dd className="font-display text-[2rem] sm:text-4xl lg:text-5xl">{BRANCHES.length}</dd>
             <dt className="mt-2 text-sm text-white/55">Showrooms in Kerala</dt>
           </div>
         </dl>
@@ -334,22 +334,42 @@ export default function AboutPage() {
           </Reveal>
 
           <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SHOWROOMS.map((s, i) => (
-              <Reveal as="li" key={s.town} delay={(i % 3) * 0.06}>
-                <a
-                  href={`tel:${s.tel}`}
-                  className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-secondary/10 bg-white p-6 transition-colors hover:border-secondary/25"
-                >
+            {BRANCHES.map((s, i) => (
+              <Reveal as="li" key={s.slug} delay={(i % 3) * 0.06}>
+                <div className="flex h-full items-center justify-between gap-4 rounded-2xl border border-secondary/10 bg-white p-6 transition-colors hover:border-secondary/25">
                   <span>
-                    <span className="block text-lg font-semibold tracking-[-0.02em] text-secondary">{s.town}</span>
-                    <span className="mt-1 block tabular-nums text-muted-foreground transition-colors group-hover:text-primary">
+                    <Link
+                      href={`/branches#${s.slug}`}
+                      className="block text-lg font-semibold tracking-[-0.02em] text-secondary transition-colors hover:text-primary"
+                    >
+                      {s.town}
+                    </Link>
+                    <a
+                      href={`tel:${s.tel}`}
+                      className="mt-1 block tabular-nums text-muted-foreground transition-colors hover:text-primary"
+                    >
                       +91 {s.phone}
-                    </span>
+                    </a>
                   </span>
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-muted text-secondary transition-colors group-hover:bg-primary group-hover:text-white">
-                    <Phone className="h-4 w-4" />
+                  <span className="flex flex-shrink-0 gap-2">
+                    <a
+                      href={s.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Directions to the ${s.town} showroom`}
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-secondary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <MapPin className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={`tel:${s.tel}`}
+                      aria-label={`Call the ${s.town} showroom`}
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-secondary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <Phone className="h-4 w-4" />
+                    </a>
                   </span>
-                </a>
+                </div>
               </Reveal>
             ))}
           </ul>
