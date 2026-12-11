@@ -224,8 +224,10 @@ export default function Navbar() {
           {/* Full width rather than the page container, so the logo sits at the left end of the screen */}
           <div className="w-full px-5 md:px-8 xl:px-10">
             <div
-              className={`relative flex items-center justify-between gap-3 sm:gap-4 transition-[height] duration-500 ${
-                floating ? "h-20" : "h-[88px]"
+              className={`relative flex justify-between gap-3 sm:gap-4 transition-[height] duration-500 ${
+                // Floating, the bar lines up with the logo's red shape (same height, same top and bottom)
+                // rather than with the logo and the name above it together.
+                floating ? "h-20 items-end" : "h-[88px] items-center"
               }`}
             >
               {/* The company name above the logo, centred at 55% of the logo's width. The red shape slants
@@ -239,6 +241,13 @@ export default function Navbar() {
                   ref={nameRef}
                   className={`absolute left-[55%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-300 ${
                     nameLight ? "text-white" : "text-secondary"
+                  } ${
+                    // A soft halo, not a backing, keeps it readable over busy photos while floating.
+                    floating
+                      ? nameLight
+                        ? "[text-shadow:0_1px_4px_rgba(0,0,0,0.6)]"
+                        : "[text-shadow:0_0_4px_rgba(255,255,255,0.9)]"
+                      : ""
                   }`}
                 >
                   Accurate Trade Links
