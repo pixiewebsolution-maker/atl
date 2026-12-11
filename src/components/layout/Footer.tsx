@@ -115,7 +115,8 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
               <div className="sm:col-span-2">
                 <dt className="text-sm text-white/40">Visit</dt>
                 <dd className="mt-1.5">
-                  <address className="not-italic leading-relaxed">{ADDRESS}</address>
+                  <p className="font-semibold text-white">Corporate office &amp; showroom</p>
+                  <address className="mt-1 not-italic leading-relaxed">{ADDRESS}</address>
                   <a
                     href={MAPS_URL}
                     target="_blank"

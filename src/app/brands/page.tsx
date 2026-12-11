@@ -23,16 +23,16 @@ const brands = [
   },
   {
     name: "Citizen",
-    category: "Precision instruments",
+    category: "Barcode printers",
     origin: "Japan",
-    desc: "Citizen Systems produces enterprise-grade precision measuring instruments trusted by laboratories and industries worldwide since 1918.",
-    products: ["Precision scales", "Balances", "Analytical instruments"],
+    desc: "Citizen Systems makes reliable desktop and industrial barcode printers for labelling in retail, warehouses and manufacturing.",
+    products: ["Barcode printers", "Label printers", "Industrial printers"],
   },
   {
-    name: "Epson",
+    name: "Retsol",
     category: "Printing solutions",
     origin: "Japan",
-    desc: "Epson is the world's #1 POS printer brand, delivering high-speed, reliable thermal printing solutions for retail, hospitality, and banking sectors.",
+    desc: "Retsol is the world's #1 POS printer brand, delivering high-speed, reliable thermal printing solutions for retail, hospitality, and banking sectors.",
     products: ["POS printers", "Label printers", "Barcode printers"],
   },
   {

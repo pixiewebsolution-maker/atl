@@ -13,6 +13,7 @@ import { findCategory, type CategoryNode } from "@/lib/category-data";
 import { useCategories } from "./CategoryProvider";
 import { categoryImage } from "@/lib/category-images";
 import { PHONE_NUMBER, PHONE_DISPLAY, whatsappLink } from "@/lib/contact";
+import { isDarkBehind } from "@/lib/backdrop";
 
 type MenuCategory = {
   label: string;
@@ -133,6 +134,39 @@ export default function Navbar() {
   const floating = isScrolled && !mobileOpen;
   const dark = mobileOpen || (isHeroPage && !isScrolled);
 
+  // Once the bar floats, the company name above the logo sits straight on the page, so it turns
+  // white over dark sections and photos and back to navy over light ones.
+  const nameRef = useRef<HTMLSpanElement>(null);
+  const [nameOnDark, setNameOnDark] = useState(false);
+  useEffect(() => {
+    if (!floating) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = nameRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      setNameOnDark(isDarkBehind([[r.left + 4, y], [r.left + r.width / 2, y], [r.right - 4, y]], el.closest("header")));
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    // Wait for the bar's own transition and any images to settle before the first look.
+    const timer = setTimeout(queue, 350);
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    window.addEventListener("load", queue);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      window.removeEventListener("load", queue);
+    };
+  }, [floating, pathname]);
+  const nameLight = floating ? nameOnDark : dark;
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   const openMega = () => {
@@ -156,7 +190,7 @@ export default function Navbar() {
             isScrolled ? "max-h-0" : "max-h-10"
           }`}
         >
-          <div className="container mx-auto flex h-9 items-center justify-between">
+          <div className="flex h-9 w-full items-center justify-between px-5 md:px-8 xl:px-10">
             <span className="flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5 text-primary" />
               Sales, Installation, Service and Stamping across Kerala since 2000
@@ -183,27 +217,28 @@ export default function Navbar() {
             mobileOpen
               ? "bg-[#080c15] border-b border-white/10"
               : !floating && !dark
-                ? "bg-white border-b border-border"
+                ? "bg-white/45 backdrop-blur-md border-b border-border"
                 : "border-b border-transparent"
           } ${floating ? "pt-3" : ""}`}
         >
-          <div className="container mx-auto">
+          {/* Full width rather than the page container, so the logo sits at the left end of the screen */}
+          <div className="w-full px-5 md:px-8 xl:px-10">
             <div
-              className={`relative flex items-center justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                floating
-                  ? "h-20 rounded-2xl border border-secondary/10 bg-white/80 px-3 shadow-[0_12px_40px_-12px_rgba(18,26,43,0.25)] backdrop-blur-xl backdrop-saturate-150 sm:px-4"
-                  : "h-[88px] border border-transparent px-0"
+              className={`relative flex items-center justify-between gap-3 sm:gap-4 transition-[height] duration-500 ${
+                floating ? "h-20" : "h-[88px]"
               }`}
             >
               {/* The company name above the logo, centred at 55% of the logo's width. The red shape slants
                   right, so its top edge (right under the name) sits right of the logo's middle; placed there,
                   the name looks centred on the shape (set by eye with the client). The top padding makes room
                   for the name, so the two stay centred in the bar together. The logo stays big enough to
-                  read its "Since 2000", also after the bar shrinks on scroll. */}
-              <Link href="/" className="relative block flex-shrink-0 pt-[18px] sm:pt-[19px]">
+                  read its "Since 2000", also after the bar shrinks on scroll. The name is wider than the logo,
+                  so the right margin keeps it clear of the floating bar. */}
+              <Link href="/" className="relative mr-6 block flex-shrink-0 pt-[18px] sm:mr-8 sm:pt-[19px]">
                 <span
-                  className={`absolute left-[55%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-500 ${
-                    dark ? "text-white" : "text-secondary"
+                  ref={nameRef}
+                  className={`absolute left-[55%] top-0 -translate-x-1/2 whitespace-nowrap font-heading text-[13px] sm:text-sm font-semibold leading-none tracking-[-0.01em] transition-colors duration-300 ${
+                    nameLight ? "text-white" : "text-secondary"
                   }`}
                 >
                   Accurate Trade Links
@@ -215,6 +250,15 @@ export default function Navbar() {
                 />
               </Link>
 
+              {/* Links and actions. Once the page scrolls they float in a frosted pill of their own,
+                  shorter than the logo, which stays outside it with no background. */}
+              <div
+                className={`flex h-14 items-center justify-end gap-4 rounded-2xl border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] xl:flex-1 ${
+                  floating
+                    ? "border-secondary/10 bg-white/40 pl-2 pr-2 shadow-[0_12px_40px_-12px_rgba(18,26,43,0.25)] backdrop-blur-md backdrop-saturate-150 backdrop-contrast-75 backdrop-brightness-125 sm:pl-3"
+                    : "border-transparent px-0"
+                }`}
+              >
               {/* Desktop links, with a pill that slides to whichever link you point at */}
               <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
                 <ul
@@ -316,6 +360,8 @@ export default function Navbar() {
                     }`}
                   />
                 </button>
+              </div>
+
               </div>
 
               {/* Products mega menu: categories on the left, the pointed-at one's subcategories and photo on the right */}
